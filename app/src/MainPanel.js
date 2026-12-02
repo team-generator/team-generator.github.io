@@ -25,8 +25,7 @@ import {shuffle, withEqualAbility} from "./model/RandomMode";
 import {formatTeamsText} from "./model/ShareText";
 import {shareText} from "./share";
 import {appUrl, lang} from "./i18n";
-import Switch from "@material-ui/core/Switch";
-import FormControlLabel from "@material-ui/core/FormControlLabel";
+import ModeToggle from "./components/ModeToggle";
 
 
 class MainPanel extends React.Component {
@@ -40,13 +39,13 @@ class MainPanel extends React.Component {
             teams: [],
             teamsNumber: 2,
             teamsRandom: false,
+            teamsPinned: [],
             randomMode: readRandomMode(),
             userId:null
         };
     }
 
-    handleRandomModeChange(event) {
-        const randomMode = event.target.checked;
+    handleRandomModeChange(randomMode) {
         this.setState({randomMode});
         try {
             localStorage.setItem("randomMode", JSON.stringify(randomMode));
@@ -171,7 +170,8 @@ class MainPanel extends React.Component {
 
         let teams = generateTeams(checkedPlayers, quantity, groups);
 
-        this.setState({teams: teams, teamsRandom: randomMode})
+        const teamsPinned = this.getSelectedRecords().filter(r => r.teamNumber > 0).map(r => r.player.name);
+        this.setState({teams: teams, teamsRandom: randomMode, teamsPinned})
     }
 
     async shareTeams() {
@@ -216,12 +216,8 @@ class MainPanel extends React.Component {
 
                     {/* First control on the page: people who only want a random
                         draw should see it before the skill fields. */}
-                    <Box display="flex" justifyContent="center" mb={1}>
-                        <FormControlLabel
-                            control={<Switch checked={randomMode} color="primary"
-                                             onChange={this.handleRandomModeChange.bind(this)}/>}
-                            label={t.randomMode}
-                        />
+                    <Box display="flex" justifyContent="center" mt={1} mb={2}>
+                        <ModeToggle randomMode={randomMode} onChange={this.handleRandomModeChange.bind(this)}/>
                     </Box>
 
                     <Box display="flex" flexWrap="wrap" justifyContent="center">
@@ -257,7 +253,7 @@ class MainPanel extends React.Component {
                         {t.generateTeams}
                     </Button>
 
-                     <TeamsList teams={teams} showAbility={!this.state.teamsRandom} onShare={this.shareTeams.bind(this)}/>
+                     <TeamsList teams={teams} showAbility={!this.state.teamsRandom} pinned={this.state.teamsPinned} onShare={this.shareTeams.bind(this)}/>
 
                 </Box>
 

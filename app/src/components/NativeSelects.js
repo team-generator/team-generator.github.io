@@ -9,6 +9,7 @@ import FormControl from '@material-ui/core/FormControl';
 import Select from '@material-ui/core/Select';
 import NativeSelect from '@material-ui/core/NativeSelect';
 import {t} from '../i18n';
+import PinIcon from './PinIcon';
 
 const useStyles = makeStyles(theme => ({
     root: {
@@ -24,6 +25,18 @@ const useStyles = makeStyles(theme => ({
     },
     hide:{
         display:'none',
+    },
+    pin: {
+        fontSize: 18,
+        color: '#689f38',
+        marginRight: 2,
+        marginBottom: 6,
+        verticalAlign: 'middle',
+    },
+    pinned: {
+        display: 'inline-flex',
+        flexDirection: 'row',
+        alignItems: 'flex-end',
     }
 }));
 
@@ -38,16 +51,17 @@ const useStyles = makeStyles(theme => ({
         let playerSelection = playerRecord.teamNumber;
 
         return (
-            <FormControl className={formControlClass}>
+            <FormControl className={`${formControlClass} ${playerSelection > 0 ? classes.pinned : ''}`}>
+                {playerSelection > 0 && <PinIcon className={classes.pin} titleAccess={t.pinnedTo(playerSelection)}/>}
                 <NativeSelect
                     value={playerSelection}
                     onChange={props.handleTeamSelectionChange(player)}
                     name="age"
                     className={classes.selectEmpty}
-                    inputProps={{ 'aria-label': 'age' }}
+                    inputProps={{ 'aria-label': t.teamSelectAria }}
                 >
                     <option value={0}>{t.noTeam}</option>
-                    {teamsNumber.map((v)=>  <option key={player.name+v} value={v}>{v}</option>)}
+                    {teamsNumber.map((v)=>  <option key={player.name+v} value={v}>{t.teamName(v)}</option>)}
                 </NativeSelect>
             </FormControl>
 
