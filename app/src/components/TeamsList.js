@@ -39,7 +39,7 @@ const useStyles = makeStyles(theme => ({
 
     },
     shareButton: {
-        marginBottom: theme.spacing(1),
+        marginTop: theme.spacing(2),
     },
     shareIcon: {
         marginRight: theme.spacing(1),
@@ -57,12 +57,6 @@ export default function TeamsList(props) {
         <Typography variant="h6"  gutterBottom className={classes.teamsTitle}  id="teams">
             {teamsTitle}
         </Typography >
-        {props.teams && props.teams.length > 0 && props.onShare && (
-            <Button variant="outlined" color="secondary" onClick={props.onShare} className={classes.shareButton}>
-                <ShareIcon className={classes.shareIcon}/>
-                {t.shareTeams}
-            </Button>
-        )}
         <List className={classes.root} subheader={<li />}>
             {props.teams.map((aTeam,sectionId) => (
                 <li key={`section-${sectionId}`} className={classes.listSection}>
@@ -80,6 +74,12 @@ export default function TeamsList(props) {
                 </li>
             ))}
         </List>
+        {props.teams && props.teams.length > 0 && props.onShare && (
+            <Button variant="outlined" color="secondary" onClick={props.onShare} className={classes.shareButton}>
+                <ShareIcon className={classes.shareIcon}/>
+                {t.shareTeams}
+            </Button>
+        )}
         </div>
     );
 }
