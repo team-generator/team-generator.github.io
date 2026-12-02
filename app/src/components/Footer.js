@@ -20,6 +20,9 @@ function MadeWithLove() {
                 Material-UI
             </Link>
         </Typography>
+            <Typography variant="caption" color="inherit">
+                {`v ${(process.env.REACT_APP_VERSION || 'dev').slice(0, 7)}`}
+            </Typography>
         </div>
     );
 }

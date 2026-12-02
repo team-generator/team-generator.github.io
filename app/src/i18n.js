@@ -39,6 +39,8 @@ const strings = {
         language: 'Idioma',
         howItWorks: '¿Cómo funciona?',
         createdBy: 'Creado por Leonardo R. con ❤ usando ',
+        updateAvailable: 'Hay una versión nueva',
+        updateNow: 'Actualizar',
     },
     en: {
         appTitle: 'Team Generator',
@@ -75,6 +77,8 @@ const strings = {
         language: 'Language',
         howItWorks: 'How does it work?',
         createdBy: 'Created by Leonardo R. with ❤ using ',
+        updateAvailable: 'A new version is available',
+        updateNow: 'Update',
     },
 };
 

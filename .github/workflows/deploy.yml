@@ -35,6 +35,7 @@ jobs:
       - run: npm run build
         env:
           CI: false # CRA treats lint warnings as errors when CI=true
+          REACT_APP_VERSION: ${{ github.sha }} # shown in the footer
 
       - uses: actions/upload-pages-artifact@v3
         with:

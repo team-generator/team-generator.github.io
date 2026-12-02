@@ -8,6 +8,9 @@ import Typography from "@material-ui/core/Typography";
 import MainPanel from './MainPanel';
 import CssBaseline from "@material-ui/core/CssBaseline";
 import { SnackbarProvider, useSnackbar } from 'notistack';
+import Button from "@material-ui/core/Button";
+import {t} from './i18n';
+import {applyUpdate, onUpdateAvailable} from './swUpdate';
 
 const theme = createMuiTheme({
     palette: {
@@ -40,6 +43,16 @@ function App() {
 }
 const AppWrapper = ()=>{
     const { enqueueSnackbar } = useSnackbar();
+
+    React.useEffect(() => onUpdateAvailable(registration => {
+        enqueueSnackbar(t.updateAvailable, {
+            variant: 'info',
+            persist: true,
+            preventDuplicate: true,
+            action: <Button color="inherit" size="small" onClick={() => applyUpdate(registration)}>{t.updateNow}</Button>,
+        });
+    }), [enqueueSnackbar]);
+
     return  <MainPanel useSnackbar={enqueueSnackbar}/>
 }
 
