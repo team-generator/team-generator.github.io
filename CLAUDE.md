@@ -30,6 +30,7 @@ The app is fully static: players live in `localStorage`.
 
 The SEO landing is plain static HTML in `app/public/landing/`, copied as-is into the build (not part of the React bundle):
 - `/landing/` is Spanish (default and `x-default`), `/landing/en/` is English. Both share `landing.css` and must stay in sync: same sections, `hreflang`/`canonical` links, JSON-LD (`WebApplication` + `FAQPage`, whose questions must match the visible FAQ).
+- The landing mirrors the app's Material-UI look (lightGreen app bar, `#00685b` team headers, system/Roboto font, light theme only) with plain CSS in `landing.css`. The hero demo (`landing.js`) reads its players from the server-rendered chips (`data-name`, `data-skill`, `data-pin`) and its labels from `data-*` attributes on `[data-demo]`, so the static HTML is the first result and the script only makes it interactive.
 - `?lang=en` / `?lang=es` and `/landing/es/` redirect to the canonical URL for that language.
 - `app/scripts/postbuild.js` adds `/landing` to the CRA service worker's navigation blacklist. Without it, returning visitors get the React app instead of the landing. Any new static page outside the app needs the same bypass.
 - `app/public/sitemap.xml` and `robots.txt` list the public URLs; update them when adding pages.
