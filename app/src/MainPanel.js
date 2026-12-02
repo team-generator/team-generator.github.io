@@ -1,32 +1,22 @@
 import * as React from "react";
+import Box from "@material-ui/core/Box";
+import Button from "@material-ui/core/Button";
+import Container from "@material-ui/core/Container";
+import CssBaseline from "@material-ui/core/CssBaseline";
+import Typography from "@material-ui/core/Typography";
 import ButtonAppBar from "./components/AppBar";
 import CheckList from "./components/CheckList";
-import Button from "@material-ui/core/Button";
-import IconButton from "@material-ui/core/IconButton";
-import PlayArrowIcon from "@material-ui/icons/PlayArrow"
 import TeamsList from "./components/TeamsList";
-import Box from "@material-ui/core/Box";
-import PlayersClient from './model/PlayersClientMock';
-import generateTeams from './model/TeamGenerator';
-import {AddPlayerPanel} from "./components/AddPlayerPanel";
-import Icon from "@material-ui/core/Icon";
-import TextField from "@material-ui/core/TextField";
-import {makeStyles} from "@material-ui/core";
 import StickyFooter from "./components/Footer";
-import Typography from "@material-ui/core/Typography";
-import Container from "@material-ui/core/Container";
-import Checkbox from "@material-ui/core/Checkbox";
-import AddIcon from "@material-ui/core/SvgIcon/SvgIcon";
-import {Add} from "@material-ui/icons";
-import Card from "@material-ui/core/Card";
-import CssBaseline from "@material-ui/core/CssBaseline";
-import {t} from "./i18n";
+import ModeToggle from "./components/ModeToggle";
+import GenerateBar, {GENERATE_BAR_HEIGHT, MAX_TEAMS, MIN_TEAMS} from "./components/GenerateBar";
+import generateTeams from './model/TeamGenerator';
 import {shuffle, withEqualAbility} from "./model/RandomMode";
 import {formatTeamsText} from "./model/ShareText";
 import {shareText} from "./share";
-import {appUrl, lang} from "./i18n";
-import ModeToggle from "./components/ModeToggle";
+import {appUrl, lang, t} from "./i18n";
 
+const byName = (a, b) => a.player.name.localeCompare(b.player.name, lang, {sensitivity: 'base'});
 
 class MainPanel extends React.Component {
 
@@ -34,14 +24,13 @@ class MainPanel extends React.Component {
         super(props);
 
         this.state = {
-            data: [],
-            playersCheckList: [],
+            playersCheckList: readPlayers(),
             teams: [],
             teamsNumber: 2,
             teamsRandom: false,
             teamsPinned: [],
             randomMode: readRandomMode(),
-            userId:null
+            userId: null,
         };
     }
 
@@ -50,116 +39,74 @@ class MainPanel extends React.Component {
         try {
             localStorage.setItem("randomMode", JSON.stringify(randomMode));
         } catch (e) {
-            // storage unavailable: the switch still works for this visit
+            // storage unavailable: the toggle still works for this visit
         }
     }
 
     updateUserId(id) {
-        this.setState({...this.state, userId: id})
+        this.setState({userId: id});
     }
 
-    getAll = () => {
-
-        PlayersClient().then(response => this.state.playersCheckList = response.json())
-            .then(data => this.setState({
-                data: data, playersCheckList: data.map(j => {
-                    return {
-                        player: j,
-                        checked: true,
-                        teamNumber: 0
-                    }
-                })
-            })).then(()=>{
-            let localPlayers = localStorage.getItem("players");
-            if (localPlayers)
-                this.setState({playersCheckList: JSON.parse(localPlayers) })
-            }
-        )
-    }
-
-    componentDidMount() {
-        this.getAll();
-
-    }
-
-    handleChangeTeamsNumber(event) {
-        let number = event.target.value;
-        if (number == '' || (number < 20 && number > 0)){
-            number= number==''?number:parseInt(number);
-            this.setState({...this.state, teamsNumber: number})
+    // A pin to a team that no longer exists is dropped, so the select and the
+    // generator agree.
+    handleChangeTeamsNumber(number) {
+        const teamsNumber = Math.max(MIN_TEAMS, Math.min(MAX_TEAMS, number));
+        this.setState({teamsNumber});
+        if (this.state.playersCheckList.some(r => r.teamNumber > teamsNumber)) {
+            this.updatePlayersChecklist(this.state.playersCheckList.map(r =>
+                r.teamNumber > teamsNumber ? {...r, teamNumber: 0} : r));
         }
-    }
-
-    // ABM
-    getPlayers() {
-        return this.state.playersCheckList.map(i => i.player);
     }
 
     handleAdd(player) {
-
-        let newPlchkList = this.state.playersCheckList.slice(0);
-        newPlchkList.push({player: player, checked: true})
-        this.updatePlayersChecklist(newPlchkList);
-
+        this.updatePlayersChecklist(this.state.playersCheckList.concat({player, checked: true, teamNumber: 0}));
     }
 
-    handleDelete(player) {
-        let newPlchkList = this.state.playersCheckList.slice(0);
-        newPlchkList.splice(newPlchkList.indexOf(player), 1)
-        this.updatePlayersChecklist(newPlchkList);
+    handleDelete(record) {
+        this.updatePlayersChecklist(this.state.playersCheckList.filter(r => r !== record));
+        const key = this.props.useSnackbar(t.playerDeleted(record.player.name), {
+            action: <Button color="inherit" size="small" onClick={() => {
+                this.updatePlayersChecklist(this.state.playersCheckList.concat(record));
+                if (this.props.closeSnackbar) this.props.closeSnackbar(key);
+            }}>{t.undo}</Button>,
+        });
     }
 
-    handleEdit(edited) {
-        let newPlchkList = this.state.playersCheckList.slice(0)
-        newPlchkList[edited.index].player = {name:edited.name,ability:parseFloat(edited.ability)};
-        this.updatePlayersChecklist(newPlchkList);
+    handleEdit(record, player) {
+        this.updatePlayersChecklist(this.state.playersCheckList.map(r => r === record ? {...r, player} : r));
     }
 
-    // CHECKS
-    //hsndleCheck
-    handleToggle(value) {
-        let players = this.getPlayers();
-        const currentIndex = players.indexOf(value.player);
-        value.checked = !value.checked;
-        const newChecked = [...this.state.playersCheckList];
-        newChecked[currentIndex] = value;
-        this.updatePlayersChecklist(newChecked);
+    handleToggle(record) {
+        this.updatePlayersChecklist(this.state.playersCheckList.map(r =>
+            r === record ? {...r, checked: !r.checked} : r));
     }
 
     handleToggleAll = () => {
-        if (this.getSelectedRecords().length === this.state.playersCheckList.length) {
-            this.setChecked(this.state.playersCheckList.map(r=>{r.checked=false;return r}));
-        } else {
-            this.setChecked(this.state.playersCheckList.map(r=>{r.checked=true;return r}));
-        }
-    }
-    setChecked(items) {
-       this.setState({...this.state, playersCheckList: items})
+        const all = this.getSelectedRecords().length === this.state.playersCheckList.length;
+        this.updatePlayersChecklist(this.state.playersCheckList.map(r => ({...r, checked: !all})));
     }
 
-    // SELECT TEAM
     handleTeamSelectionChange = player => event => {
-        const currentIndex = this.getPlayers().indexOf(player);
-        const newChecked = [...this.state.playersCheckList];
-        newChecked[currentIndex].teamNumber = parseInt(event.target.value);
-
-        this.updatePlayersChecklist(newChecked);
-
+        const teamNumber = parseInt(event.target.value, 10);
+        this.updatePlayersChecklist(this.state.playersCheckList.map(r =>
+            r.player === player ? {...r, teamNumber} : r));
     };
 
-    updatePlayersChecklist(newChecked) {
-        newChecked.sort((a, b) => a.name < b.name ? -1 : 1);
-        this.setState({...this.state, playersCheckList: newChecked})
-        localStorage.setItem("players",JSON.stringify(newChecked));
-
+    updatePlayersChecklist(list) {
+        const sorted = list.slice().sort(byName);
+        this.setState({playersCheckList: sorted});
+        try {
+            localStorage.setItem("players", JSON.stringify(sorted));
+        } catch (e) {
+            // storage unavailable: the list still works for this visit
+        }
     }
 
     generateTeams() {
-
         let checkedPlayers = shuffle(this.getSelectedPlayers());
-        let quantity = this.state.teamsNumber;
+        const quantity = this.state.teamsNumber;
         let groups = new Array(quantity).fill(0).map(
-            (v, i) => this.getSelectedRecords().filter(p => p.teamNumber == i + 1).map(p => p.player));
+            (v, i) => this.getSelectedRecords().filter(r => r.teamNumber === i + 1).map(r => r.player));
 
         // Random mode: everyone counts as 5, so every split is equally balanced
         // and the shuffle decides. Copies keep the real abilities untouched.
@@ -168,10 +115,14 @@ class MainPanel extends React.Component {
             ({players: checkedPlayers, groups} = withEqualAbility(checkedPlayers, groups));
         }
 
-        let teams = generateTeams(checkedPlayers, quantity, groups);
+        const teams = generateTeams(checkedPlayers, quantity, groups);
+        const teamsPinned = this.getSelectedRecords()
+            .filter(r => r.teamNumber > 0 && r.teamNumber <= quantity).map(r => r.player.name);
 
-        const teamsPinned = this.getSelectedRecords().filter(r => r.teamNumber > 0).map(r => r.player.name);
-        this.setState({teams: teams, teamsRandom: randomMode, teamsPinned})
+        this.setState({teams, teamsRandom: randomMode, teamsPinned}, () => {
+            const results = document.getElementById('teams');
+            if (results) results.scrollIntoView({behavior: 'smooth', block: 'start'});
+        });
     }
 
     async shareTeams() {
@@ -185,92 +136,71 @@ class MainPanel extends React.Component {
     }
 
     render() {
-
-        let jugadores = this.state.playersCheckList;
-        let checked = this.getSelectedPlayers();
-
-        let teams = this.state.teams;
-
-        let teamsQuantity = this.state.teamsNumber;
-
+        const players = this.state.playersCheckList;
+        const checked = this.getSelectedPlayers();
         const randomMode = this.state.randomMode;
 
-        const addPanelContent = {title:t.addPlayersTitle,actionLabel:t.add,successMsg:t.playerAdded,icon:<Add/>}
-
-        const savePlayersLocal = ()=>{
-            localStorage.setItem("players",JSON.stringify(jugadores));
-            this.props.useSnackbar(t.playersSavedLocally)
-        }
-
         return (
-            <Box className="App" display="flex" flexDirection="column"   minHeight={'100vh'}>
-                <header className="App-header-a">
-                    <ButtonAppBar title={t.appTitle} onUpdateUserId={this.updateUserId.bind(this)} savePlayersLocal={savePlayersLocal}/>
+            <Box display="flex" flexDirection="column" minHeight="100vh" pb={`${GENERATE_BAR_HEIGHT}px`}>
+                <CssBaseline/>
+                <header>
+                    <ButtonAppBar title={t.appTitle} onUpdateUserId={this.updateUserId.bind(this)}
+                                  savePlayersLocal={() => this.props.useSnackbar(t.playersSavedLocally)}/>
                 </header>
 
-                <Box ml={3} mr={3} flexGrow={1} >
-                    <CssBaseline/>
-                    <Typography variant="subtitle1"  ml={2}>
+                <Container maxWidth="sm" component="main" style={{flexGrow: 1}}>
+                    <Typography variant="subtitle1" color="textSecondary" gutterBottom>
                         {t.subtitle}
                     </Typography>
 
                     {/* First control on the page: people who only want a random
                         draw should see it before the skill fields. */}
-                    <Box display="flex" justifyContent="center" mt={1} mb={2}>
+                    <Box mb={2}>
                         <ModeToggle randomMode={randomMode} onChange={this.handleRandomModeChange.bind(this)}/>
                     </Box>
 
-                    <Box display="flex" flexWrap="wrap" justifyContent="center">
-                        <AddPlayerPanel handleAdd={(v) => this.handleAdd.bind(this)(v)} names={jugadores.map(i => i.player.name)}
-                        randomMode={randomMode}
-                        content={addPanelContent} player={{
-                            name: '',
-                            ability: '',
-                        }}/>
-                        <Box flexGrow={1} ml={1} mr={1}>
-                        <CheckList players={jugadores} checked={checked} teamsQuantity={teamsQuantity}
-                                   randomMode={randomMode}
-                                   handleEdit={this.handleEdit.bind(this)}
-                                   handleDelete={this.handleDelete.bind(this)}
-                                   handleToggle={(v) => this.handleToggle.bind(this)(v)}
-                                   handleToggleAll={this.handleToggleAll.bind(this)}
-                                   handleTeamSelectionChange={this.handleTeamSelectionChange.bind(this)}/>
-                        </Box>
-                    </Box>
+                    <CheckList players={players} checked={checked} teamsQuantity={this.state.teamsNumber}
+                               randomMode={randomMode}
+                               handleAdd={this.handleAdd.bind(this)}
+                               handleEdit={this.handleEdit.bind(this)}
+                               handleDelete={this.handleDelete.bind(this)}
+                               handleToggle={this.handleToggle.bind(this)}
+                               handleToggleAll={this.handleToggleAll}
+                               handleTeamSelectionChange={this.handleTeamSelectionChange}/>
 
-                    <br/>
-                    <br/>
-                    <TeamsNumber teamsNumber={teamsQuantity}
-                                 handleChange={this.handleChangeTeamsNumber.bind(this)}/>
-
-                    <Button variant="contained" color="primary" onClick={this.generateTeams.bind(this)} href="#teams"
-                            disabled={checked.length < 1}>
-                        <Box>
-                            <Icon className="play-arrow" edge="start" color="inherit" aria-label={t.generateTeams}>
-                                <PlayArrowIcon/>
-                            </Icon>
-                        </Box>
-                        {t.generateTeams}
-                    </Button>
-
-                     <TeamsList teams={teams} showAbility={!this.state.teamsRandom} pinned={this.state.teamsPinned} onShare={this.shareTeams.bind(this)}/>
-
-                </Box>
+                    <TeamsList teams={this.state.teams} showAbility={!this.state.teamsRandom}
+                               pinned={this.state.teamsPinned}
+                               onRegenerate={this.generateTeams.bind(this)}
+                               onShare={this.shareTeams.bind(this)}/>
+                </Container>
 
                 <StickyFooter/>
-            </Box>)
+
+                <GenerateBar teamsNumber={this.state.teamsNumber}
+                             onTeamsNumberChange={this.handleChangeTeamsNumber.bind(this)}
+                             selectedCount={checked.length}
+                             onGenerate={this.generateTeams.bind(this)}/>
+            </Box>
+        );
     }
 
-
     getSelectedPlayers() {
-        return this.getSelectedRecords().map(i => i.player);
+        return this.getSelectedRecords().map(r => r.player);
     }
 
     getSelectedRecords() {
-        return this.state.playersCheckList.filter(i => i.checked);
+        return this.state.playersCheckList.filter(r => r.checked);
     }
 }
 
+function readPlayers() {
+    try {
+        const list = JSON.parse(localStorage.getItem("players")) || [];
+        return list.map(r => ({...r, teamNumber: r.teamNumber || 0})).sort(byName);
+    } catch (e) {
+        return [];
+    }
+}
 
 function readRandomMode() {
     try {
@@ -278,29 +208,6 @@ function readRandomMode() {
     } catch (e) {
         return false;
     }
-}
-
-function TeamsNumber(props) {
-
-    const useStyles = makeStyles(theme => ({
-        textField: {
-            marginLeft: theme.spacing(1),
-            marginRight: theme.spacing(1),
-            width: 200,
-        },
-    }));
-    return (
-        <TextField
-            id="teamsNumber" label={t.teamsNumber} type="number"
-            value={props.teamsNumber}
-            onChange={props.handleChange}
-            className={useStyles().textField}
-            InputLabelProps={{
-                shrink: true,
-            }}
-            margin="normal"
-        />
-    )
 }
 
 export default MainPanel;

@@ -8,6 +8,7 @@ import {Card} from "@material-ui/core";
 import {t} from "../i18n";
 import Button from "@material-ui/core/Button";
 import ShareIcon from "@material-ui/icons/Share";
+import ShuffleIcon from "@material-ui/icons/Shuffle";
 import Chip from "@material-ui/core/Chip";
 import PinIcon from "./PinIcon";
 
@@ -17,8 +18,6 @@ const useStyles = makeStyles(theme => ({
    //     maxWidth: 360,
    //     backgroundColor: theme.palette.background.paper,
         position: 'relative',
-        overflow: 'auto',
-        maxHeight: 600,
     },
     listSection: {
         backgroundColor: 'inherit',
@@ -32,14 +31,27 @@ const useStyles = makeStyles(theme => ({
     listHeader: {
         backgroundColor:theme.palette.secondary.main,
         color:theme.palette.secondary.contrastText,
+        textAlign: 'center',
        // backgroundColor: theme.palette.background.paper,
     },
     teamsTitle:{
         paddingTop: 15,
 
     },
-    shareButton: {
+    footer: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: `${theme.spacing(1)}px`,
         marginTop: theme.spacing(2),
+    },
+    diff: {
+        width: '100%',
+        color: theme.palette.text.secondary,
+        '& strong': {color: theme.palette.secondary.main, fontWeight: 500},
+    },
+    action: {
+        flex: '1 1 180px',
     },
     chips: {
         display: 'flex',
@@ -104,12 +116,29 @@ export default function TeamsList(props) {
                 </li>
             ))}
         </List>
-        {props.teams && props.teams.length > 0 && props.onShare && (
-            <Button variant="outlined" color="secondary" onClick={props.onShare} className={classes.shareButton}>
-                <ShareIcon className={classes.shareIcon}/>
-                {t.shareTeams}
-            </Button>
+        {props.teams && props.teams.length > 0 && (
+            <div className={classes.footer}>
+                {props.showAbility !== false && (
+                    <Typography variant="body2" className={classes.diff}>
+                        {t.teamsDiff} <strong>{t.points(difference(props.teams))}</strong>
+                    </Typography>
+                )}
+                <Button className={classes.action} variant="outlined" color="secondary" onClick={props.onRegenerate}>
+                    <ShuffleIcon className={classes.shareIcon}/>
+                    {t.regenerate}
+                </Button>
+                <Button className={classes.action} variant="outlined" color="secondary" onClick={props.onShare}>
+                    <ShareIcon className={classes.shareIcon}/>
+                    {t.shareTeams}
+                </Button>
+            </div>
         )}
         </div>
     );
+}
+
+// Gap between the strongest and the weakest team.
+function difference(teams) {
+    const totals = teams.map(team => team.ability());
+    return Math.round((Math.max(...totals) - Math.min(...totals)) * 10) / 10;
 }

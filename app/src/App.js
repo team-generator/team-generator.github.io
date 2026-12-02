@@ -11,6 +11,14 @@ import { SnackbarProvider, useSnackbar } from 'notistack';
 import Button from "@material-ui/core/Button";
 import {t} from './i18n';
 import {applyUpdate, onUpdateAvailable} from './swUpdate';
+import {makeStyles} from '@material-ui/core/styles';
+import {GENERATE_BAR_HEIGHT} from './components/GenerateBar';
+
+// Snackbars sit above the fixed "Generate" bar instead of covering it.
+const aboveGenerateBar = `calc(${GENERATE_BAR_HEIGHT + 8}px + env(safe-area-inset-bottom)) !important`;
+const useSnackbarStyles = makeStyles({
+    bottom: {bottom: aboveGenerateBar},
+});
 
 const theme = createMuiTheme({
     palette: {
@@ -33,16 +41,21 @@ const theme = createMuiTheme({
 });
 
 function App() {
+    const snackbarClasses = useSnackbarStyles();
     return (
         <ThemeProvider theme={theme}>
-            <SnackbarProvider maxSnack={3}>
+            <SnackbarProvider maxSnack={3} classes={{
+                containerAnchorOriginBottomLeft: snackbarClasses.bottom,
+                containerAnchorOriginBottomCenter: snackbarClasses.bottom,
+                containerAnchorOriginBottomRight: snackbarClasses.bottom,
+            }}>
                 <AppWrapper />
             </SnackbarProvider>
         </ThemeProvider>
     );
 }
 const AppWrapper = ()=>{
-    const { enqueueSnackbar } = useSnackbar();
+    const { enqueueSnackbar, closeSnackbar } = useSnackbar();
 
     React.useEffect(() => onUpdateAvailable(registration => {
         enqueueSnackbar(t.updateAvailable, {
@@ -53,7 +66,7 @@ const AppWrapper = ()=>{
         });
     }), [enqueueSnackbar]);
 
-    return  <MainPanel useSnackbar={enqueueSnackbar}/>
+    return  <MainPanel useSnackbar={enqueueSnackbar} closeSnackbar={closeSnackbar}/>
 }
 
 export default App;
