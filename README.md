@@ -6,14 +6,14 @@ Generador de equipos parejos: cargá jugadores con su nivel, elegí cuántos equ
 
 ## Desarrollo
 
-La app está en `futbolx/` (Create React App + Material-UI).
+La app está en `app/` (Create React App + Material-UI).
 
 ```sh
-cd futbolx
+cd app
 npm install
 npm start        # servidor de desarrollo con HTTPS
 npm test         # tests
-npm run build    # build de producción en futbolx/build
+npm run build    # build de producción en app/build
 ```
 
 `react-scripts 3` necesita Node 16. Con Node 17 o superior, usá `NODE_OPTIONS=--openssl-legacy-provider`.

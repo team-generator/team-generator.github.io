@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      if (lang === 'es') location.replace('/landing/' + location.hash);
+    })();
+  </script>
+
+  <title>Team Generator: Make Balanced or Random Teams Online</title>
+  <meta name="description" content="Make fair teams by skill level or at random in seconds. Save player lists, choose who plays together or apart and share the teams. Free, no sign-up.">
+  <link rel="canonical" href="https://team-generator.github.io/landing/en/">
+  <link rel="alternate" hreflang="es" href="https://team-generator.github.io/landing/">
+  <link rel="alternate" hreflang="en" href="https://team-generator.github.io/landing/en/">
+  <link rel="alternate" hreflang="x-default" href="https://team-generator.github.io/landing/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Team Generator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:url" content="https://team-generator.github.io/landing/en/">
+  <meta property="og:title" content="Team Generator: fair, random and ready in seconds">
+  <meta property="og:description" content="No more arguing over who picks first. Add your players, choose how to split them and share the teams with your group.">
+  <meta property="og:image" content="https://team-generator.github.io/favicon512.png">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#1B5E20">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/favicon192.png">
+  <link rel="stylesheet" href="/landing/landing.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Team Generator",
+        "url": "https://team-generator.github.io/",
+        "inLanguage": ["es", "en"],
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Online team generator: balanced teams by skill or random teams, saved player lists, who-plays-with-whom rules and shareable results.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How does the generator make balanced teams?", "acceptedAnswer": { "@type": "Answer", "text": "You give each player a skill level. The generator tries different combinations and picks the one where every team's total skill is as even as possible." } },
+          { "@type": "Question", "name": "Can I make random teams?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. If you don't want to rate anyone, switch to random mode and players are split by a fair draw." } },
+          { "@type": "Question", "name": "Can I choose who plays with whom?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can lock a player to a team, keep two players together on the same team or split them up so they play against each other." } },
+          { "@type": "Question", "name": "Do I need to sign up or pay?", "acceptedAnswer": { "@type": "Answer", "text": "No. Team Generator is free and works without an account." } },
+          { "@type": "Question", "name": "Where are my player lists saved?", "acceptedAnswer": { "@type": "Answer", "text": "They are saved in your browser, so your list is still there the next time you open the app on the same device." } },
+          { "@type": "Question", "name": "Is it only for soccer?", "acceptedAnswer": { "@type": "Answer", "text": "No. It works for any sport, board game, classroom activity or team-building exercise where you need to split a group." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/landing/en/"><img src="/favicon192.png" alt="" width="28" height="28">Team Generator</a>
+      <span class="header-spacer"></span>
+      <nav class="lang" aria-label="Language">
+        <a href="/landing/" hreflang="es" lang="es">ES</a>
+        <a href="/landing/en/" hreflang="en" lang="en" aria-current="true">EN</a>
+      </nav>
+      <a class="btn btn-small" href="/">Open app</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Free · No sign-up · Works on your phone</span>
+          <h1>Online team generator for fair, balanced or random teams</h1>
+          <p class="lead">Add your players, choose how many teams you need and let the generator split them up. Balanced teams by skill, random draws and full control over who plays with whom.</p>
+          <div class="hero-cta">
+            <a class="btn" href="/">Make teams now</a>
+            <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+          </div>
+          <p class="hero-note">For soccer, basketball, volleyball, padel, board games, classrooms and more.</p>
+        </div>
+
+        <div class="preview" aria-hidden="true">
+          <div class="team-card team-a">
+            <header><strong>Team 1</strong><span>Total skill 34</span></header>
+            <ul class="chips"><li class="pinned">Sophie · 9</li><li>Martin · 7</li><li>Luke · 6</li><li>Anna · 7</li><li>David · 5</li></ul>
+          </div>
+          <div class="team-card team-b">
+            <header><strong>Team 2</strong><span>Total skill 34</span></header>
+            <ul class="chips"><li>Valerie · 8</li><li class="pinned">Thomas · 8</li><li>Julia · 6</li><li>Peter · 7</li><li>Carla · 5</li></ul>
+          </div>
+          <p class="balance">Difference between teams: <b>0 points</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="alt">
+      <div class="wrap">
+        <h2>How to make teams in 3 steps</h2>
+        <p class="section-intro">Nothing to install and no account to create. Open the app, add your people and get teams ready to play in seconds.</p>
+        <ol class="steps">
+          <li><h3>Add your players</h3><p>Type in the names and, if you want balanced teams, give each player a skill level from 1 to 10.</p></li>
+          <li><h3>Choose how to split them</h3><p>Pick how many teams you need and whether they should be balanced or random. Tick who is playing today.</p></li>
+          <li><h3>Generate and share</h3><p>Tap generate and get your teams instantly. Not happy? Generate again or adjust them by hand.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Everything you need to pick teams</h2>
+        <p class="section-intro">Team Generator brings together the tools you would otherwise have to find across several different apps.</p>
+        <div class="features">
+          <article class="feature">
+            <div class="icon" aria-hidden="true">⚖️</div>
+            <h3>Balanced teams by skill level</h3>
+            <p>Give each player a skill level and the generator finds the split where every team adds up to the same total, or as close as possible. Closer games, no arguments.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">🎲</div>
+            <h3>Random team picker</h3>
+            <p>Don't want to rate anyone? Use random mode to split players by a quick draw that everyone can trust.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>Choose who plays with whom</h3>
+            <p>Keep two friends on the same team, split up the ones who always argue or lock a player to a specific team. The generator follows your rules and balances the rest.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">💾</div>
+            <h3>Save your player lists</h3>
+            <p>Your list is saved for next time. Each week you just tick who's coming and generate, without typing the names again.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">🔗</div>
+            <h3>Share the teams with a link</h3>
+            <p>Send the result to your group chat with a link. Everyone sees the same teams, and nobody can say they were rigged.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">📱</div>
+            <h3>Works on your phone, no install</h3>
+            <p>Use it in the browser or add it to your home screen like an app. Fast, lightweight and made to use right at the field.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="uses" class="alt">
+      <div class="wrap">
+        <h2>Teams for any sport, game or activity</h2>
+        <p class="section-intro">It started as a way to split up weekly soccer games, but the generator works for dividing any group of people fairly.</p>
+        <ul class="uses">
+          <li>⚽ 5, 7 and 11-a-side soccer</li><li>🏀 Basketball</li><li>🏐 Volleyball</li><li>🎾 Padel and doubles tennis</li>
+          <li>🎲 Board games</li><li>🧠 Trivia and quiz nights</li><li>🎓 Classroom groups</li><li>💼 Team-building activities</li>
+        </ul>
+        <div class="prose">
+          <p>At school you can form balanced work groups without the same friends always ending up together. At the office, mix people up for an activity. On game night, split players so no table is lopsided. It always works the same way: add the people, set the rules and let the generator do the rest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-balanced">
+      <div class="wrap prose">
+        <h2>How does the generator make teams fair?</h2>
+        <p>In balanced mode the generator doesn't hand out players one by one like a schoolyard pick. It tries many possible combinations and, for each one, adds up the skill of every team. Then it keeps the combination where those totals are closest to each other.</p>
+        <p>Your rules always come first: if you locked someone to a team or asked for two people to play together, only combinations that follow those rules are considered. The result is even teams and better games for everyone.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="wrap faq">
+        <h2>Frequently asked questions about the team generator</h2>
+        <details>
+          <summary><h3>How does the generator make balanced teams?</h3></summary>
+          <p>You give each player a skill level. The generator tries different combinations and picks the one where every team's total skill is as even as possible.</p>
+        </details>
+        <details>
+          <summary><h3>Can I make random teams?</h3></summary>
+          <p>Yes. If you don't want to rate anyone, switch to random mode and players are split by a fair draw.</p>
+        </details>
+        <details>
+          <summary><h3>Can I choose who plays with whom?</h3></summary>
+          <p>Yes. You can lock a player to a team, keep two players together on the same team or split them up so they play against each other.</p>
+        </details>
+        <details>
+          <summary><h3>Do I need to sign up or pay?</h3></summary>
+          <p>No. Team Generator is free and works without an account.</p>
+        </details>
+        <details>
+          <summary><h3>Where are my player lists saved?</h3></summary>
+          <p>They are saved in your browser, so your list is still there the next time you open the app on the same device.</p>
+        </details>
+        <details>
+          <summary><h3>Is it only for soccer?</h3></summary>
+          <p>No. It works for any sport, board game, classroom activity or team-building exercise where you need to split a group.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="wrap">
+        <h2>Make your teams now, for free</h2>
+        <p class="lead">Get your teams ready in under a minute. No accounts, nothing to install and no arguments.</p>
+        <a class="btn" href="/">Open the team generator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Team Generator</span>
+      <span><a href="/privacy.html">Privacy policy</a> · <a href="/landing/" hreflang="es" lang="es">Versión en español</a></span>
+    </div>
+  </footer>
+</body>
+</html>

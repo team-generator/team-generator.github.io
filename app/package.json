@@ -1,5 +1,5 @@
 {
-  "name": "futbolx",
+  "name": "team-generator",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -21,6 +21,7 @@
     "start": "HTTPS=true react-scripts start",
     "start-windows": "react-scripts start",
     "build": "react-scripts build",
+    "postbuild": "node scripts/patch-sw.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

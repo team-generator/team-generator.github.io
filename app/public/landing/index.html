@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      if (lang === 'en') location.replace('/landing/en/' + location.hash);
+    })();
+  </script>
+
+  <title>Generador de equipos parejos y al azar | Team Generator</title>
+  <meta name="description" content="Arma equipos parejos por nivel o al azar en segundos. Guarda tus listas, elige quién juega con quién y comparte los equipos. Gratis y sin registro.">
+  <link rel="canonical" href="https://team-generator.github.io/landing/">
+  <link rel="alternate" hreflang="es" href="https://team-generator.github.io/landing/">
+  <link rel="alternate" hreflang="en" href="https://team-generator.github.io/landing/en/">
+  <link rel="alternate" hreflang="x-default" href="https://team-generator.github.io/landing/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Team Generator">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://team-generator.github.io/landing/">
+  <meta property="og:title" content="Generador de equipos: parejos, al azar y en segundos">
+  <meta property="og:description" content="Se acabaron las discusiones al armar equipos. Carga a los jugadores, elige cómo repartirlos y comparte el resultado con el grupo.">
+  <meta property="og:image" content="https://team-generator.github.io/favicon512.png">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#1B5E20">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/favicon192.png">
+  <link rel="stylesheet" href="/landing/landing.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Team Generator",
+        "url": "https://team-generator.github.io/",
+        "inLanguage": ["es", "en"],
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Generador de equipos online: equipos parejos por nivel o al azar, listas guardadas, restricciones de quién juega con quién y resultados para compartir.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "¿Cómo arma el generador equipos parejos?", "acceptedAnswer": { "@type": "Answer", "text": "Le asignas un nivel a cada jugador. El generador prueba distintas combinaciones y elige la que deja la suma de niveles de cada equipo lo más pareja posible." } },
+          { "@type": "Question", "name": "¿Puedo hacer equipos al azar?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Si no quieres cargar niveles, elige el modo al azar y los jugadores se reparten por sorteo." } },
+          { "@type": "Question", "name": "¿Puedo decidir quién juega con quién?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes fijar a un jugador en un equipo, juntar a dos jugadores en el mismo equipo o separarlos para que jueguen en contra." } },
+          { "@type": "Question", "name": "¿Tengo que registrarme o pagar?", "acceptedAnswer": { "@type": "Answer", "text": "No. Team Generator es gratis y funciona sin crear una cuenta." } },
+          { "@type": "Question", "name": "¿Dónde se guardan mis listas de jugadores?", "acceptedAnswer": { "@type": "Answer", "text": "Se guardan en tu navegador, así que la próxima vez que entres desde el mismo dispositivo tu lista sigue ahí." } },
+          { "@type": "Question", "name": "¿Sirve solo para fútbol?", "acceptedAnswer": { "@type": "Answer", "text": "No. Sirve para cualquier deporte, juego de mesa, actividad escolar o dinámica de trabajo en la que necesites dividir a un grupo." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/landing/"><img src="/favicon192.png" alt="" width="28" height="28">Team Generator</a>
+      <span class="header-spacer"></span>
+      <nav class="lang" aria-label="Idioma">
+        <a href="/landing/" hreflang="es" lang="es" aria-current="true">ES</a>
+        <a href="/landing/en/" hreflang="en" lang="en">EN</a>
+      </nav>
+      <a class="btn btn-small" href="/">Abrir app</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Gratis · Sin registro · Desde el celular</span>
+          <h1>Generador de equipos online: arma equipos parejos o al azar</h1>
+          <p class="lead">Carga a los jugadores, elige cuántos equipos quieres y deja que el generador los reparta. Equipos balanceados por nivel, sorteos al azar y control total sobre quién juega con quién.</p>
+          <div class="hero-cta">
+            <a class="btn" href="/">Armar equipos ahora</a>
+            <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+          <p class="hero-note">Para fútbol, básquet, vóley, pádel, juegos de mesa, clases y mucho más.</p>
+        </div>
+
+        <div class="preview" aria-hidden="true">
+          <div class="team-card team-a">
+            <header><strong>Equipo 1</strong><span>Nivel total 34</span></header>
+            <ul class="chips"><li class="pinned">Sofía · 9</li><li>Martín · 7</li><li>Lucas · 6</li><li>Ana · 7</li><li>Diego · 5</li></ul>
+          </div>
+          <div class="team-card team-b">
+            <header><strong>Equipo 2</strong><span>Nivel total 34</span></header>
+            <ul class="chips"><li>Valentina · 8</li><li class="pinned">Tomás · 8</li><li>Julia · 6</li><li>Pedro · 7</li><li>Carla · 5</li></ul>
+          </div>
+          <p class="balance">Diferencia entre equipos: <b>0 puntos</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="alt">
+      <div class="wrap">
+        <h2>Cómo armar equipos en 3 pasos</h2>
+        <p class="section-intro">No necesitas instalar nada ni crear una cuenta. Abres la app, cargas a la gente y en segundos tienes los equipos listos para jugar.</p>
+        <ol class="steps">
+          <li><h3>Carga a los jugadores</h3><p>Escribe los nombres y, si quieres equipos balanceados, ponle a cada uno un nivel del 1 al 10.</p></li>
+          <li><h3>Elige cómo repartirlos</h3><p>Indica cuántos equipos necesitas y si los quieres parejos o al azar. Marca quién juega hoy y quién no.</p></li>
+          <li><h3>Genera y comparte</h3><p>Toca generar y obtén los equipos al instante. Si no te convencen, vuelve a generar o ajusta a mano.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="funciones">
+      <div class="wrap">
+        <h2>Todo lo que necesitas para hacer equipos</h2>
+        <p class="section-intro">Team Generator reúne en un solo lugar las herramientas que normalmente tendrías que buscar en varias apps distintas.</p>
+        <div class="features">
+          <article class="feature">
+            <div class="icon" aria-hidden="true">⚖️</div>
+            <h3>Equipos parejos por nivel</h3>
+            <p>Asigna un nivel a cada jugador y el generador busca la combinación en la que todos los equipos suman lo mismo, o lo más parecido posible. Partidos más reñidos y sin discusiones.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">🎲</div>
+            <h3>Sorteo de equipos al azar</h3>
+            <p>¿No quieres puntuar a nadie? Usa el modo aleatorio y reparte a los jugadores por sorteo, de forma rápida y transparente para todos.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>Elige quién juega con quién</h3>
+            <p>Junta a dos amigos en el mismo equipo, separa a los que siempre discuten o fija a un jugador en un equipo concreto. El generador respeta tus reglas y balancea el resto.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">💾</div>
+            <h3>Guarda tus listas de jugadores</h3>
+            <p>Tu lista queda guardada para la próxima vez. Cada semana solo marcas quién viene y generas, sin volver a escribir los nombres.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">🔗</div>
+            <h3>Comparte los equipos con un link</h3>
+            <p>Envía el resultado al grupo de WhatsApp con un enlace. Todos ven los mismos equipos y nadie puede decir que estaban arreglados.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">📱</div>
+            <h3>Funciona en el celular, sin instalar</h3>
+            <p>Úsalo desde el navegador o agrégalo a la pantalla de inicio como una app. Rápido, liviano y pensado para usar en la cancha.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="usos" class="alt">
+      <div class="wrap">
+        <h2>Equipos para cualquier deporte, juego o actividad</h2>
+        <p class="section-intro">Aunque nació para el fútbol con amigos, el generador sirve para dividir a cualquier grupo de personas de forma justa.</p>
+        <ul class="uses">
+          <li>⚽ Fútbol 5, 7 y 11</li><li>🏀 Básquet</li><li>🏐 Vóley</li><li>🎾 Pádel y tenis de dobles</li>
+          <li>🎲 Juegos de mesa</li><li>🧠 Trivias y juegos de preguntas</li><li>🎓 Grupos de clase</li><li>💼 Dinámicas de trabajo</li>
+        </ul>
+        <div class="prose">
+          <p>En un colegio puedes formar grupos de trabajo equilibrados sin que siempre se junten los mismos. En una oficina, armar equipos mezclados para una actividad. En una noche de juegos, repartir a los jugadores para que ninguna mesa quede desbalanceada. El funcionamiento es siempre el mismo: cargas a las personas, eliges las reglas y el generador hace el resto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="por-que-parejos">
+      <div class="wrap prose">
+        <h2>¿Cómo logra el generador equipos parejos?</h2>
+        <p>Cuando eliges el modo balanceado, el generador no reparte a los jugadores de a uno, como en el clásico "pan y queso". Prueba muchas combinaciones posibles y calcula, para cada una, cuánto suma el nivel de cada equipo. Después se queda con la combinación en la que esas sumas están más cerca entre sí.</p>
+        <p>Las restricciones que marcaste se respetan siempre: si fijaste a alguien en un equipo o pediste que dos personas jueguen juntas, solo se consideran las combinaciones que cumplen esas reglas. El resultado son equipos parejos y partidos más divertidos para todos.</p>
+      </div>
+    </section>
+
+    <section id="preguntas-frecuentes" class="alt">
+      <div class="wrap faq">
+        <h2>Preguntas frecuentes sobre el generador de equipos</h2>
+        <details>
+          <summary><h3>¿Cómo arma el generador equipos parejos?</h3></summary>
+          <p>Le asignas un nivel a cada jugador. El generador prueba distintas combinaciones y elige la que deja la suma de niveles de cada equipo lo más pareja posible.</p>
+        </details>
+        <details>
+          <summary><h3>¿Puedo hacer equipos al azar?</h3></summary>
+          <p>Sí. Si no quieres cargar niveles, elige el modo al azar y los jugadores se reparten por sorteo.</p>
+        </details>
+        <details>
+          <summary><h3>¿Puedo decidir quién juega con quién?</h3></summary>
+          <p>Sí. Puedes fijar a un jugador en un equipo, juntar a dos jugadores en el mismo equipo o separarlos para que jueguen en contra.</p>
+        </details>
+        <details>
+          <summary><h3>¿Tengo que registrarme o pagar?</h3></summary>
+          <p>No. Team Generator es gratis y funciona sin crear una cuenta.</p>
+        </details>
+        <details>
+          <summary><h3>¿Dónde se guardan mis listas de jugadores?</h3></summary>
+          <p>Se guardan en tu navegador, así que la próxima vez que entres desde el mismo dispositivo tu lista sigue ahí.</p>
+        </details>
+        <details>
+          <summary><h3>¿Sirve solo para fútbol?</h3></summary>
+          <p>No. Sirve para cualquier deporte, juego de mesa, actividad escolar o dinámica de trabajo en la que necesites dividir a un grupo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="wrap">
+        <h2>Arma tus equipos ahora, gratis</h2>
+        <p class="lead">En menos de un minuto tienes los equipos listos. Sin cuentas, sin instalar nada y sin discusiones.</p>
+        <a class="btn" href="/">Abrir el generador de equipos</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Team Generator</span>
+      <span><a href="/privacy.html">Política de privacidad</a> · <a href="/landing/en/" hreflang="en" lang="en">English version</a></span>
+    </div>
+  </footer>
+</body>
+</html>

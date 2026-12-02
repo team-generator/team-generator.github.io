@@ -6,25 +6,33 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Team Generator (formerly "Arma tu Equipo"): a PWA that splits a list of players into balanced teams by ability. UI text and many code comments are in Spanish; the plan is to make it bilingual (ES/EN) and general-purpose (not only football). Hosted on GitHub Pages at https://team-generator.github.io.
 
-The whole app lives in `futbolx/` (Create React App, Material-UI v4, notistack). There is no backend: the old Spring Boot/Heroku server was removed.
+The whole app lives in `app/` (Create React App, Material-UI v4, notistack). There is no backend: the old Spring Boot/Heroku server was removed.
 
 ## Commands
 
-Frontend (run inside `futbolx/`):
+Frontend (run inside `app/`):
 ```sh
 npm install
 npm start               # dev server over HTTPS (HTTPS=true), for the Facebook/Google login SDKs
 npm run start-windows   # same without the HTTPS env var syntax
-npm run build           # production build into futbolx/build
+npm run build           # production build into app/build
 npm test                # Jest watch mode (react-scripts)
 npm test -- --watchAll=false App.test.js   # one test file, non-interactive
 ```
 
 ## Deploying
 
-The site is published at https://team-generator.github.io by `.github/workflows/deploy.yml`. Every push to `main` builds `futbolx/` with Node 16 (react-scripts 3 / webpack 4 does not build on Node 17+ without `NODE_OPTIONS=--openssl-legacy-provider`) and publishes `futbolx/build` to GitHub Pages. `homepage` in `futbolx/package.json` must match the public URL.
+The site is published at https://team-generator.github.io by `.github/workflows/deploy.yml`. Every push to `main` builds `app/` with Node 16 (react-scripts 3 / webpack 4 does not build on Node 17+ without `NODE_OPTIONS=--openssl-legacy-provider`) and publishes `app/build` to GitHub Pages. `homepage` in `app/package.json` must match the public URL.
 
 The app is fully static: players live in `localStorage`.
+
+## Landing pages
+
+The SEO landing is plain static HTML in `app/public/landing/`, copied as-is into the build (not part of the React bundle):
+- `/landing/` is Spanish (default and `x-default`), `/landing/en/` is English. Both share `landing.css` and must stay in sync: same sections, `hreflang`/`canonical` links, JSON-LD (`WebApplication` + `FAQPage`, whose questions must match the visible FAQ).
+- `?lang=en` / `?lang=es` and `/landing/es/` redirect to the canonical URL for that language.
+- `app/scripts/patch-sw.js` runs as `postbuild` and adds `/landing` to the CRA service worker's navigation blacklist. Without it, returning visitors get the React app instead of the landing. Any new static page outside the app needs the same bypass.
+- `app/public/sitemap.xml` and `robots.txt` list the public URLs; update them when adding pages.
 
 ## Frontend architecture
 

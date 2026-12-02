@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: futbolx
+        working-directory: app
     steps:
       - uses: actions/checkout@v4
 
@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 16
           cache: npm
-          cache-dependency-path: futbolx/package-lock.json
+          cache-dependency-path: app/package-lock.json
 
       - run: npm ci
 
@@ -38,7 +38,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: futbolx/build
+          path: app/build
 
   deploy:
     needs: build
