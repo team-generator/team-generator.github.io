@@ -1,0 +1,51 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: futbolx
+    steps:
+      - uses: actions/checkout@v4
+
+      # react-scripts 3.x (webpack 4) does not build on Node 17+ without workarounds
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16
+          cache: npm
+          cache-dependency-path: futbolx/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          CI: false # CRA treats lint warnings as errors when CI=true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: futbolx/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -39,7 +39,7 @@
       "last 1 safari version"
     ]
   },
-  "homepage": "http://arma-tu-equipo.herokuapp.com",
+  "homepage": "https://team-generator.github.io",
   "devDependencies": {
     "notistack": "^0.9.17"
   }

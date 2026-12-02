@@ -38,7 +38,7 @@ const useStyles = makeStyles(theme => ({
     }
 
 }));
-const dummyUser = {userId:"2123131",picture:{data:{url:"https://arma-tu-equipo.herokuapp.com/favicon.ico"}, height:50, width:50}};
+const dummyUser = {userId:"2123131",picture:{data:{url:process.env.PUBLIC_URL + "/favicon.ico"}, height:50, width:50}};
 
 export default function ButtonAppBar(props) {
     const classes = useStyles();
