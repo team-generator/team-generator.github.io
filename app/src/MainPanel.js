@@ -201,6 +201,16 @@ class MainPanel extends React.Component {
                         {t.subtitle}
                     </Typography>
 
+                    {/* First control on the page: people who only want a random
+                        draw should see it before the skill fields. */}
+                    <Box display="flex" justifyContent="center" mb={1}>
+                        <FormControlLabel
+                            control={<Switch checked={randomMode} color="primary"
+                                             onChange={this.handleRandomModeChange.bind(this)}/>}
+                            label={t.randomMode}
+                        />
+                    </Box>
+
                     <Box display="flex" flexWrap="wrap" justifyContent="center">
                         <AddPlayerPanel handleAdd={(v) => this.handleAdd.bind(this)(v)} names={jugadores.map(i => i.player.name)}
                         randomMode={randomMode}
@@ -220,12 +230,6 @@ class MainPanel extends React.Component {
                     </Box>
 
                     <br/>
-                    <br/>
-                    <FormControlLabel
-                        control={<Switch checked={randomMode} color="primary"
-                                         onChange={this.handleRandomModeChange.bind(this)}/>}
-                        label={t.randomMode}
-                    />
                     <br/>
                     <TeamsNumber teamsNumber={teamsQuantity}
                                  handleChange={this.handleChangeTeamsNumber.bind(this)}/>
