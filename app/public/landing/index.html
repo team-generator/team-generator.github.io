@@ -49,7 +49,7 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "¿Cómo arma el generador equipos parejos?", "acceptedAnswer": { "@type": "Answer", "text": "Le asignas un nivel a cada jugador. El generador prueba distintas combinaciones y elige la que deja la suma de niveles de cada equipo lo más pareja posible." } },
+          { "@type": "Question", "name": "¿Cómo arma el generador equipos parejos?", "acceptedAnswer": { "@type": "Answer", "text": "Le asignas un nivel a cada jugador. En vez de repartir de a uno, como en el clásico \"pan y queso\", el generador prueba muchas combinaciones, suma el nivel de cada equipo y se queda con la que deja esas sumas más cerca entre sí. Si fijaste a alguien en un equipo, solo se consideran las combinaciones que respetan esa regla." } },
           { "@type": "Question", "name": "¿Puedo hacer equipos al azar?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Si no quieres cargar niveles, elige el modo al azar y los jugadores se reparten por sorteo." } },
           { "@type": "Question", "name": "¿Puedo decidir quién juega con quién?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Al lado de cada jugador eliges en qué equipo va. Pon a dos jugadores en el mismo equipo para que jueguen juntos, o en equipos distintos para que jueguen en contra. El generador balancea al resto." } },
           { "@type": "Question", "name": "¿Tengo que registrarme o pagar?", "acceptedAnswer": { "@type": "Answer", "text": "No. Team Generator es gratis y funciona sin crear una cuenta." } },
@@ -134,20 +134,14 @@
       </div>
     </section>
 
-    <section id="por-que-parejos">
-      <div class="wrap prose">
-        <h2>¿Cómo logra el generador equipos parejos?</h2>
-        <p>Cuando eliges el modo balanceado, el generador no reparte a los jugadores de a uno, como en el clásico "pan y queso". Prueba muchas combinaciones posibles y calcula, para cada una, cuánto suma el nivel de cada equipo. Después se queda con la combinación en la que esas sumas están más cerca entre sí.</p><p>Las restricciones que marcaste se respetan siempre: si fijaste a alguien en un equipo o pediste que dos personas jueguen juntas, solo se consideran las combinaciones que cumplen esas reglas. El resultado son equipos parejos y partidos más divertidos para todos.</p>
-      </div>
-    </section>
 
-    <section id="preguntas-frecuentes" class="tinted">
+    <section id="preguntas-frecuentes">
       <div class="wrap faq">
         <h2>Preguntas frecuentes sobre el generador de equipos</h2>
         <div class="accordion">
           <details>
             <summary><h3>¿Cómo arma el generador equipos parejos?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary>
-            <p>Le asignas un nivel a cada jugador. El generador prueba distintas combinaciones y elige la que deja la suma de niveles de cada equipo lo más pareja posible.</p>
+            <p>Le asignas un nivel a cada jugador. En vez de repartir de a uno, como en el clásico &quot;pan y queso&quot;, el generador prueba muchas combinaciones, suma el nivel de cada equipo y se queda con la que deja esas sumas más cerca entre sí. Si fijaste a alguien en un equipo, solo se consideran las combinaciones que respetan esa regla.</p>
           </details>
           <details>
             <summary><h3>¿Puedo hacer equipos al azar?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary>
