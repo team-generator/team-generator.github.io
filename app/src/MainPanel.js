@@ -22,6 +22,9 @@ import Card from "@material-ui/core/Card";
 import CssBaseline from "@material-ui/core/CssBaseline";
 import {t} from "./i18n";
 import {shuffle, withEqualAbility} from "./model/RandomMode";
+import {formatTeamsText} from "./model/ShareText";
+import {shareText} from "./share";
+import {appUrl, lang} from "./i18n";
 import Switch from "@material-ui/core/Switch";
 import FormControlLabel from "@material-ui/core/FormControlLabel";
 
@@ -171,6 +174,16 @@ class MainPanel extends React.Component {
         this.setState({teams: teams, teamsRandom: randomMode})
     }
 
+    async shareTeams() {
+        const text = formatTeamsText(this.state.teams, t, window.location.origin + appUrl(lang));
+        try {
+            const result = await shareText(text);
+            if (result === 'copied') this.props.useSnackbar(t.teamsCopied, {variant: 'success'});
+        } catch (e) {
+            this.props.useSnackbar(t.shareFailed, {variant: 'error'});
+        }
+    }
+
     render() {
 
         let jugadores = this.state.playersCheckList;
@@ -244,7 +257,7 @@ class MainPanel extends React.Component {
                         {t.generateTeams}
                     </Button>
 
-                     <TeamsList teams={teams} showAbility={!this.state.teamsRandom}/>
+                     <TeamsList teams={teams} showAbility={!this.state.teamsRandom} onShare={this.shareTeams.bind(this)}/>
 
                 </Box>
 

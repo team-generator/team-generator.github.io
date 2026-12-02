@@ -8,6 +8,8 @@ import Typography from "@material-ui/core/Typography";
 import Box from "@material-ui/core/Box";
 import {Card} from "@material-ui/core";
 import {t} from "../i18n";
+import Button from "@material-ui/core/Button";
+import ShareIcon from "@material-ui/icons/Share";
 
 const useStyles = makeStyles(theme => ({
     root: {
@@ -36,6 +38,13 @@ const useStyles = makeStyles(theme => ({
         paddingTop: 15,
 
     },
+    shareButton: {
+        marginBottom: theme.spacing(1),
+    },
+    shareIcon: {
+        marginRight: theme.spacing(1),
+        fontSize: 20,
+    },
 
 }));
 
@@ -48,6 +57,12 @@ export default function TeamsList(props) {
         <Typography variant="h6"  gutterBottom className={classes.teamsTitle}  id="teams">
             {teamsTitle}
         </Typography >
+        {props.teams && props.teams.length > 0 && props.onShare && (
+            <Button variant="outlined" color="secondary" onClick={props.onShare} className={classes.shareButton}>
+                <ShareIcon className={classes.shareIcon}/>
+                {t.shareTeams}
+            </Button>
+        )}
         <List className={classes.root} subheader={<li />}>
             {props.teams.map((aTeam,sectionId) => (
                 <li key={`section-${sectionId}`} className={classes.listSection}>

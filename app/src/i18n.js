@@ -3,7 +3,7 @@
 
 export const LANGS = ['es', 'en'];
 
-const strings = {
+export const strings = {
     es: {
         appTitle: 'Team Generator',
         subtitle: 'Crea equipos fácil y rápido',
@@ -34,6 +34,11 @@ const strings = {
         teamHeader: (n, ability) => `Equipo ${n} - Habilidad ${ability}`,
         teamName: n => `Equipo ${n}`,
         randomMode: 'Equipos al azar',
+        shareTeams: 'Compartir equipos',
+        teamsCopied: 'Equipos copiados',
+        shareFailed: 'No se pudo compartir',
+        shareHeader: 'Equipos armados con Team Generator',
+        shareFooter: 'Arma tus equipos gratis:',
         playersSavedLocally: 'Jugadores guardados localmente',
         savePlayersLocally: 'Guardar jugadores localmente',
         logOut: 'Cerrar sesión',
@@ -74,6 +79,11 @@ const strings = {
         teamHeader: (n, ability) => `Team ${n} - Skill ${ability}`,
         teamName: n => `Team ${n}`,
         randomMode: 'Random teams',
+        shareTeams: 'Share teams',
+        teamsCopied: 'Teams copied',
+        shareFailed: "Couldn't share",
+        shareHeader: 'Teams made with Team Generator',
+        shareFooter: 'Make your teams for free:',
         playersSavedLocally: 'Players saved locally',
         savePlayersLocally: 'Save players locally',
         logOut: 'Log out',
