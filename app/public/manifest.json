@@ -1,6 +1,7 @@
 {
-  "short_name": "Arma tu equipo",
-  "name": "Armá tu equipo - App para crear equipos",
+  "short_name": "Team Generator",
+  "name": "Team Generator",
+  "description": "Generador de equipos parejos o al azar / Fair and random team generator",
   "icons": [
 
     {

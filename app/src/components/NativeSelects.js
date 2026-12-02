@@ -8,6 +8,7 @@ import FormHelperText from '@material-ui/core/FormHelperText';
 import FormControl from '@material-ui/core/FormControl';
 import Select from '@material-ui/core/Select';
 import NativeSelect from '@material-ui/core/NativeSelect';
+import {t} from '../i18n';
 
 const useStyles = makeStyles(theme => ({
     root: {
@@ -45,7 +46,7 @@ const useStyles = makeStyles(theme => ({
                     className={classes.selectEmpty}
                     inputProps={{ 'aria-label': 'age' }}
                 >
-                    <option value={0}>Sin equipo</option>
+                    <option value={0}>{t.noTeam}</option>
                     {teamsNumber.map((v)=>  <option key={player.name+v} value={v}>{v}</option>)}
                 </NativeSelect>
             </FormControl>

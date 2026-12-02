@@ -20,6 +20,7 @@ import AddIcon from "@material-ui/core/SvgIcon/SvgIcon";
 import {Add} from "@material-ui/icons";
 import Card from "@material-ui/core/Card";
 import CssBaseline from "@material-ui/core/CssBaseline";
+import {t} from "./i18n";
 
 
 class MainPanel extends React.Component {
@@ -160,23 +161,23 @@ class MainPanel extends React.Component {
 
         let teamsQuantity = this.state.teamsNumber;
 
-        const addPanelContent = {title:'Agregar Jugadores ',actionLabel:'Agregar',successMsg:"Jugador Agregado!",icon:<Add/>}
+        const addPanelContent = {title:t.addPlayersTitle,actionLabel:t.add,successMsg:t.playerAdded,icon:<Add/>}
 
         const savePlayersLocal = ()=>{
             localStorage.setItem("players",JSON.stringify(jugadores));
-            this.props.useSnackbar("Jugadores guardados localmente")
+            this.props.useSnackbar(t.playersSavedLocally)
         }
 
         return (
             <Box className="App" display="flex" flexDirection="column"   minHeight={'100vh'}>
                 <header className="App-header-a">
-                    <ButtonAppBar title="Arma tu Equipo" onUpdateUserId={this.updateUserId.bind(this)} savePlayersLocal={savePlayersLocal}/>
+                    <ButtonAppBar title={t.appTitle} onUpdateUserId={this.updateUserId.bind(this)} savePlayersLocal={savePlayersLocal}/>
                 </header>
 
                 <Box ml={3} mr={3} flexGrow={1} >
                     <CssBaseline/>
                     <Typography variant="subtitle1"  ml={2}>
-                        Crea equipos fácil y rápido
+                        {t.subtitle}
                     </Typography>
 
                     <Box display="flex" flexWrap="wrap" justifyContent="center">
@@ -203,11 +204,11 @@ class MainPanel extends React.Component {
                     <Button variant="contained" color="primary" onClick={this.generateTeams.bind(this)} href="#teams"
                             disabled={checked.length < 1}>
                         <Box>
-                            <Icon className="play-arrow" edge="start" color="inherit" aria-label="Generar">
+                            <Icon className="play-arrow" edge="start" color="inherit" aria-label={t.generateTeams}>
                                 <PlayArrowIcon/>
                             </Icon>
                         </Box>
-                        Generar Equipos
+                        {t.generateTeams}
                     </Button>
 
                      <TeamsList teams={teams}/>
@@ -240,7 +241,7 @@ function TeamsNumber(props) {
     }));
     return (
         <TextField
-            id="teamsNumber" label="Cantidad de Equipos" type="number"
+            id="teamsNumber" label={t.teamsNumber} type="number"
             value={props.teamsNumber}
             onChange={props.handleChange}
             className={useStyles().textField}

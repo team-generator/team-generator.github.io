@@ -14,6 +14,7 @@ import PlayArrowIcon from "@material-ui/core/SvgIcon/SvgIcon";
 import AddIcon from '@material-ui/icons/Add';
 import {Card} from "@material-ui/core";
 import CardHeader from "@material-ui/core/CardHeader";
+import {t} from "../i18n";
 
 const useStyles = makeStyles(theme => ({
     container: {
@@ -93,7 +94,7 @@ console.log(values.name.toUpperCase())
         setOpen(false);
     }
 
-    let errorText = error() ? 'El nombre ya existe' : '';
+    let errorText = error() ? t.nameExists : '';
 
     //let selectedPlayer= typeof props.player !== 'undefined' ? props.player: values;
 
@@ -109,7 +110,7 @@ console.log(values.name.toUpperCase())
                     error={error()}
                     helperText={errorText}
                     id="standard-name"
-                    label="Nombre"
+                    label={t.name}
                     className={classes.textField}
                     value={values.name}
                     onChange={handleChange('name')}
@@ -117,13 +118,13 @@ console.log(values.name.toUpperCase())
                 />
                 <TextField
                     id="standard-number"
-                    label="Habilidad"
+                    label={t.ability}
                     value={values.ability}
                     onChange={(e) => {
                         if (e.target.value < 101) handleChange('ability')(e)
                     }}
                     type="number"
-                    placeholder="Puntaje del 1 al 10"
+                    placeholder={t.abilityPlaceholder}
 
                     className={classes.textField}
                     InputLabelProps={{

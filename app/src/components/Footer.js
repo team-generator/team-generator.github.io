@@ -5,16 +5,17 @@ import { makeStyles } from '@material-ui/core/styles';
 import Container from '@material-ui/core/Container';
 import Link from '@material-ui/core/Link';
 import {Box} from "@material-ui/core";
+import {lang, landingUrl, t} from "../i18n";
 
 function MadeWithLove() {
     return (
         <div>
 
         <Typography variant="body2" color="inherit">
-            {'Copyright  ©Armá tu equipo 2020'}
+            {'© Team Generator'}
         </Typography>
             <Typography variant="body2" color="inherit">
-                {' Creado por Leonardo R. con ❤ usando'}
+                {t.createdBy}
                 <Link color="inherit" href="https://material-ui.com/">
                 Material-UI
             </Link>
@@ -57,8 +58,8 @@ export default function StickyFooter() {
             <footer className={classes.footer}>
                 <Container maxWidth="sm">
                     <Typography variant="body1">
-                        <Link color="inherit" href="#teams">
-                            Armá tu equipo.
+                        <Link color="inherit" href={landingUrl(lang)}>
+                            {t.howItWorks}
                         </Link>
                     </Typography>
                     <Box mt={4} >

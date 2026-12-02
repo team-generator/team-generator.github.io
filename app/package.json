@@ -21,7 +21,7 @@
     "start": "HTTPS=true react-scripts start",
     "start-windows": "react-scripts start",
     "build": "react-scripts build",
-    "postbuild": "node scripts/patch-sw.js",
+    "postbuild": "node scripts/postbuild.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

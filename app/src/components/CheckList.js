@@ -29,6 +29,7 @@ import {Modal} from "@material-ui/core";
 import AddPlayerComponent from "./AddPlayerComponent";
 import GeneralPanel from "./AddPlayerPanel";
 import AddIcon from "@material-ui/core/SvgIcon/SvgIcon";
+import {t} from "../i18n";
 
 const useStyles = makeStyles(theme => ({
     root: {
@@ -98,13 +99,6 @@ export default function CheckList(props) {
         props.handleEdit(playerToEdit);
     }
 
-    const editPanelContent = {
-        title: 'Editar Jugador ',
-        actionLabel: 'Editar',
-        successMsg: "Jugador Editado!",
-        icon: <Edit/>
-    }
-
     let playersNumber = checked.length;
     let totalPlayersNumber = players.length;
 
@@ -116,7 +110,7 @@ export default function CheckList(props) {
                 <CssBaseline/>
 
                 <Typography variant="h6" gutterBottom className={classes.selectedLabel}>
-                    {'Seleccione los jugadores '}
+                    {t.selectPlayers}
                 </Typography>
 
                 <CardHeader
@@ -127,10 +121,10 @@ export default function CheckList(props) {
                             checked={playersNumber === totalPlayersNumber && totalPlayersNumber !== 0}
                             indeterminate={playersNumber !== totalPlayersNumber && playersNumber !== 0}
                             disabled={totalPlayersNumber === 0}
-                            inputProps={{'aria-label': 'all items selected'}}
+                            inputProps={{'aria-label': t.selectAll}}
                         />
                     }
-                    title={` ${playersNumber}/${totalPlayersNumber} jugadores seleccionados`}
+                    title={t.playersSelected(playersNumber, totalPlayersNumber)}
                 /> <Divider/>
                 <List>
                     {players.map(value => {
@@ -157,10 +151,10 @@ export default function CheckList(props) {
                                     <TeamSelect record={value}
                                                 teamsQuantity={props.teamsQuantity}
                                                 handleTeamSelectionChange={props.handleTeamSelectionChange}/>
-                                    <IconButton edge="end" aria-label="Comments" onClick={()=>handleClickEdit(player)}>
+                                    <IconButton edge="end" aria-label={t.editAria} onClick={()=>handleClickEdit(player)}>
                                         <Edit color="secondary"/>
                                     </IconButton>
-                                    <IconButton edge="end" aria-label="delete" onClick={() => handleClickOpen(value)}>
+                                    <IconButton edge="end" aria-label={t.deleteAria} onClick={() => handleClickOpen(value)}>
                                         <Delete color="secondary"/>
                                     </IconButton>
 
@@ -183,7 +177,7 @@ export default function CheckList(props) {
                 <EditPanel open={modalOpen} setOpen={setModalOpen} handleEdit={handleEdit} forbiddenNames={unselectedNames()}
                            playerToEdit={playerToEdit} setPlayerToEdit={setPlayerToEdit} />
 
-                <CustomizedSnackbars type="info" message="Jugador Eliminado!" open={openSnack}
+                <CustomizedSnackbars type="info" message={t.playerDeleted} open={openSnack}
                                      handleCloseSnackBar={handleCloseSnackBar}
                                      handleClickSnackBar={handleClickSnackBar}/>
             </Card>
@@ -192,9 +186,9 @@ export default function CheckList(props) {
 }
 
 const editPanelContent = {
-    title: 'Editar Jugador ',
-    actionLabel: 'Editar',
-    successMsg: "Jugador Editado!",
+    title: t.editPlayerTitle,
+    actionLabel: t.edit,
+    successMsg: t.playerEdited,
     icon: <Edit/>
 }
 const EditPanelDep = (handleEdit) => React.forwardRef((props, ref) => <div {...props} ref={ref}></div>)
@@ -217,21 +211,21 @@ function AlertDialogSlide(props) {
                 aria-labelledby="alert-dialog-slide-title"
                 aria-describedby="alert-dialog-slide-description"
             >
-                <DialogTitle id="alert-dialog-slide-title">{"Eliminar al jugador"}</DialogTitle>
+                <DialogTitle id="alert-dialog-slide-title">{t.deletePlayerTitle}</DialogTitle>
                 <DialogContent>
                     <DialogContentText id="alert-dialog-slide-description">
-                        ¿Desea eliminar a {playerToDelete.player.name} ?
+                        {t.deletePlayerConfirm(playerToDelete.player.name)}
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={handleClose} color="secondary">
-                        Cancelar
+                        {t.cancel}
                     </Button>
                     <Button onClick={() => {
                         confirm(playerToDelete);
                         handleClose();
                     }} variant="outlined" color="secondary">
-                        Eliminar
+                        {t.delete}
                     </Button>
                 </DialogActions>
             </Dialog>

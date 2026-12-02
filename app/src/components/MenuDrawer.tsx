@@ -12,6 +12,7 @@ import InboxIcon from '@material-ui/icons/MoveToInbox';
 import MailIcon from '@material-ui/icons/Mail';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
 import SaveIcon from '@material-ui/icons/Save';
+import {t} from '../i18n';
 
 const useStyles = makeStyles({
     list: {
@@ -44,7 +45,7 @@ export default function MenuDrawer({trigger,logOut,savePlayersLocal}:{trigger: a
         <div className={clsx(classes.list, {[classes.fullList]: anchor === 'top' || anchor === 'bottom',})} role="presentation"
              onClick={toggleDrawer(anchor, false)} onKeyDown={toggleDrawer(anchor, false)} >
             <List>
-                {[{name:'Log out', icon: <ExitToAppIcon />, action:logOut}].map((text) => (
+                {[{name:t.logOut, icon: <ExitToAppIcon />, action:logOut}].map((text) => (
                     <ListItem button key={text.name} onClick={text.action}>
                         <ListItemIcon>{text.icon }</ListItemIcon>
                         <ListItemText primary={text.name} />
@@ -53,7 +54,7 @@ export default function MenuDrawer({trigger,logOut,savePlayersLocal}:{trigger: a
             </List>
             <Divider />
             <List>
-                {[{name:'Guardar jugadores localmente', icon: <SaveIcon />, action:savePlayersLocal}].map((text) => (
+                {[{name:t.savePlayersLocally, icon: <SaveIcon />, action:savePlayersLocal}].map((text) => (
                     <ListItem button key={text.name} onClick={text.action}>
                         <ListItemIcon>{text.icon }</ListItemIcon>
                         <ListItemText primary={text.name} />

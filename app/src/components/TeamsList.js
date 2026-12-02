@@ -7,6 +7,7 @@ import ListSubheader from '@material-ui/core/ListSubheader';
 import Typography from "@material-ui/core/Typography";
 import Box from "@material-ui/core/Box";
 import {Card} from "@material-ui/core";
+import {t} from "../i18n";
 
 const useStyles = makeStyles(theme => ({
     root: {
@@ -41,7 +42,7 @@ const useStyles = makeStyles(theme => ({
 export default function TeamsList(props) {
     const classes = useStyles();
 
-    let teamsTitle = props.teams && props.teams.length? 'Equipos ': '';
+    let teamsTitle = props.teams && props.teams.length? t.teams: '';
     return (
         <div>
         <Typography variant="h6"  gutterBottom className={classes.teamsTitle}  id="teams">
@@ -53,7 +54,7 @@ export default function TeamsList(props) {
                     <Card>
 
                     <ul className={classes.ul}>
-                        <ListSubheader  className={classes.listHeader}>{`Equipo ${sectionId+1}  - Habilidad ${aTeam.ability()}`}</ListSubheader>
+                        <ListSubheader  className={classes.listHeader}>{t.teamHeader(sectionId+1, aTeam.ability())}</ListSubheader>
                         {aTeam.players.map(item => (
                             <ListItem key={`${sectionId}-${item.name}`}>
                                 <ListItemText primary={`${item.name}`} />
