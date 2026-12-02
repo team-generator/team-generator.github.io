@@ -30,6 +30,7 @@ import AddPlayerComponent from "./AddPlayerComponent";
 import GeneralPanel from "./AddPlayerPanel";
 import AddIcon from "@material-ui/core/SvgIcon/SvgIcon";
 import {t} from "../i18n";
+import PinIcon from "./PinIcon";
 
 const useStyles = makeStyles(theme => ({
     root: {
@@ -48,6 +49,15 @@ const useStyles = makeStyles(theme => ({
     },
     panel: {
         paddingTop: theme.spacing(1),
+    },
+    name: {
+        display: 'inline-flex',
+        alignItems: 'center',
+    },
+    pin: {
+        fontSize: 16,
+        color: '#689f38',
+        marginRight: 4,
     }
 }));
 
@@ -146,7 +156,7 @@ export default function CheckList(props) {
                                         inputProps={{'aria-labelledby': labelId}}
                                     />
                                 </ListItemIcon>
-                                <ListItemText id={labelId} primary={` ${playerName}`} secondary={props.randomMode ? null : playerAbility}/>
+                                <ListItemText id={labelId} primary={<span className={classes.name}>{value.checked && value.teamNumber > 0 && <PinIcon className={classes.pin} titleAccess={t.pinnedTo(value.teamNumber)}/>}{playerName}</span>} secondary={props.randomMode ? null : playerAbility}/>
                                 <ListItemSecondaryAction>
                                     <TeamSelect record={value}
                                                 teamsQuantity={props.teamsQuantity}
