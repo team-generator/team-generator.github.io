@@ -1,40 +1,23 @@
-# java-getting-started
+# Team Generator
 
-A barebones Java app, which can easily be deployed to Heroku.
+Generador de equipos parejos: cargá jugadores con su nivel, elegí cuántos equipos querés y la app arma la combinación más balanceada. También podés fijar jugadores en un equipo determinado.
 
-This application supports the [Getting Started with Java on Heroku](https://devcenter.heroku.com/articles/getting-started-with-java) article - check it out.
+**https://team-generator.github.io**
 
-[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.png)](https://heroku.com/deploy)
+## Desarrollo
 
-## Running Locally
-
-Make sure you have Java and Maven installed.  Also, install the [Heroku CLI](https://cli.heroku.com/).
+La app está en `futbolx/` (Create React App + Material-UI).
 
 ```sh
-$ git clone https://github.com/heroku/java-getting-started.git
-$ cd java-getting-started
-$ mvn install
-$ heroku local:start
+cd futbolx
+npm install
+npm start        # servidor de desarrollo con HTTPS
+npm test         # tests
+npm run build    # build de producción en futbolx/build
 ```
 
-Your app should now be running on [localhost:5000](http://localhost:5000/).
+`react-scripts 3` necesita Node 16. Con Node 17 o superior, usá `NODE_OPTIONS=--openssl-legacy-provider`.
 
-If you're going to use a database, ensure you have a local `.env` file that reads something like this:
+## Deploy
 
-```
-JDBC_DATABASE_URL=jdbc:postgresql://localhost:5432/java_database_name
-```
-
-## Deploying to Heroku
-
-```sh
-$ heroku create
-$ git push heroku master
-$ heroku open
-```
-
-## Documentation
-
-For more information about using Java on Heroku, see these Dev Center articles:
-
-- [Java on Heroku](https://devcenter.heroku.com/categories/java)
+Cada push a `main` compila y publica el sitio en GitHub Pages (`.github/workflows/deploy.yml`).

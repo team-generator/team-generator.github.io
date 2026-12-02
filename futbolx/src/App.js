@@ -1,5 +1,4 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
 import teal from '@material-ui/core/colors/teal';
 import green from '@material-ui/core/colors/lightGreen';
