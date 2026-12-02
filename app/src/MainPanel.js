@@ -21,6 +21,9 @@ import {Add} from "@material-ui/icons";
 import Card from "@material-ui/core/Card";
 import CssBaseline from "@material-ui/core/CssBaseline";
 import {t} from "./i18n";
+import {shuffle, withEqualAbility} from "./model/RandomMode";
+import Switch from "@material-ui/core/Switch";
+import FormControlLabel from "@material-ui/core/FormControlLabel";
 
 
 class MainPanel extends React.Component {
@@ -33,8 +36,20 @@ class MainPanel extends React.Component {
             playersCheckList: [],
             teams: [],
             teamsNumber: 2,
+            teamsRandom: false,
+            randomMode: readRandomMode(),
             userId:null
         };
+    }
+
+    handleRandomModeChange(event) {
+        const randomMode = event.target.checked;
+        this.setState({randomMode});
+        try {
+            localStorage.setItem("randomMode", JSON.stringify(randomMode));
+        } catch (e) {
+            // storage unavailable: the switch still works for this visit
+        }
     }
 
     updateUserId(id) {
@@ -139,17 +154,21 @@ class MainPanel extends React.Component {
 
     generateTeams() {
 
-        let checkedPlayers = this.getSelectedPlayers();
-        checkedPlayers.sort(function () {
-            return .5 - Math.random();
-        });
+        let checkedPlayers = shuffle(this.getSelectedPlayers());
         let quantity = this.state.teamsNumber;
         let groups = new Array(quantity).fill(0).map(
             (v, i) => this.getSelectedRecords().filter(p => p.teamNumber == i + 1).map(p => p.player));
 
+        // Random mode: everyone counts as 5, so every split is equally balanced
+        // and the shuffle decides. Copies keep the real abilities untouched.
+        const randomMode = this.state.randomMode;
+        if (randomMode) {
+            ({players: checkedPlayers, groups} = withEqualAbility(checkedPlayers, groups));
+        }
+
         let teams = generateTeams(checkedPlayers, quantity, groups);
 
-        this.setState({...this.state, teams: teams})
+        this.setState({teams: teams, teamsRandom: randomMode})
     }
 
     render() {
@@ -160,6 +179,8 @@ class MainPanel extends React.Component {
         let teams = this.state.teams;
 
         let teamsQuantity = this.state.teamsNumber;
+
+        const randomMode = this.state.randomMode;
 
         const addPanelContent = {title:t.addPlayersTitle,actionLabel:t.add,successMsg:t.playerAdded,icon:<Add/>}
 
@@ -182,12 +203,14 @@ class MainPanel extends React.Component {
 
                     <Box display="flex" flexWrap="wrap" justifyContent="center">
                         <AddPlayerPanel handleAdd={(v) => this.handleAdd.bind(this)(v)} names={jugadores.map(i => i.player.name)}
+                        randomMode={randomMode}
                         content={addPanelContent} player={{
                             name: '',
                             ability: '',
                         }}/>
                         <Box flexGrow={1} ml={1} mr={1}>
                         <CheckList players={jugadores} checked={checked} teamsQuantity={teamsQuantity}
+                                   randomMode={randomMode}
                                    handleEdit={this.handleEdit.bind(this)}
                                    handleDelete={this.handleDelete.bind(this)}
                                    handleToggle={(v) => this.handleToggle.bind(this)(v)}
@@ -197,6 +220,12 @@ class MainPanel extends React.Component {
                     </Box>
 
                     <br/>
+                    <br/>
+                    <FormControlLabel
+                        control={<Switch checked={randomMode} color="primary"
+                                         onChange={this.handleRandomModeChange.bind(this)}/>}
+                        label={t.randomMode}
+                    />
                     <br/>
                     <TeamsNumber teamsNumber={teamsQuantity}
                                  handleChange={this.handleChangeTeamsNumber.bind(this)}/>
@@ -211,7 +240,7 @@ class MainPanel extends React.Component {
                         {t.generateTeams}
                     </Button>
 
-                     <TeamsList teams={teams}/>
+                     <TeamsList teams={teams} showAbility={!this.state.teamsRandom}/>
 
                 </Box>
 
@@ -229,6 +258,14 @@ class MainPanel extends React.Component {
     }
 }
 
+
+function readRandomMode() {
+    try {
+        return JSON.parse(localStorage.getItem("randomMode")) === true;
+    } catch (e) {
+        return false;
+    }
+}
 
 function TeamsNumber(props) {
 

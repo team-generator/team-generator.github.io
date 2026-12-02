@@ -54,7 +54,7 @@ export default function TeamsList(props) {
                     <Card>
 
                     <ul className={classes.ul}>
-                        <ListSubheader  className={classes.listHeader}>{t.teamHeader(sectionId+1, aTeam.ability())}</ListSubheader>
+                        <ListSubheader  className={classes.listHeader}>{props.showAbility === false ? t.teamName(sectionId+1) : t.teamHeader(sectionId+1, aTeam.ability())}</ListSubheader>
                         {aTeam.players.map(item => (
                             <ListItem key={`${sectionId}-${item.name}`}>
                                 <ListItemText primary={`${item.name}`} />

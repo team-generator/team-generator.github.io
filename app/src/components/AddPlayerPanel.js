@@ -16,6 +16,8 @@ import {Card} from "@material-ui/core";
 import CardHeader from "@material-ui/core/CardHeader";
 import {t} from "../i18n";
 
+const RANDOM_MODE_ABILITY = 5;
+
 const useStyles = makeStyles(theme => ({
     container: {
      //   margin: theme.spacing(1),
@@ -67,7 +69,11 @@ console.log(values.name.toUpperCase())
 
     let error = () => props.names.map(n=>n.toUpperCase()).includes(values.name.toUpperCase());
 
-    let newPlayer = {name: values.name, ability: parseFloat(values.ability)};
+    const randomMode = !!props.randomMode;
+    // In random mode the skill field is hidden and optional: players added
+    // without a skill get the neutral 5. Existing skills are kept as they are.
+    const ability = randomMode && values.ability === '' ? RANDOM_MODE_ABILITY : parseFloat(values.ability);
+    let newPlayer = {name: values.name, ability};
 
     function handelOnClick() {
         if (isDisabled()) return;
@@ -78,7 +84,7 @@ console.log(values.name.toUpperCase())
     }
 
     function isDisabled() {
-        return values.name == '' || values.ability == '' || error()
+        return values.name == '' || (!randomMode && values.ability == '') || error()
     }
 
 
@@ -116,7 +122,7 @@ console.log(values.name.toUpperCase())
                     onChange={handleChange('name')}
                     margin="normal"
                 />
-                <TextField
+                {!randomMode && <TextField
                     id="standard-number"
                     label={t.ability}
                     value={values.ability}
@@ -131,7 +137,7 @@ console.log(values.name.toUpperCase())
                         shrink: true,
                     }}
                     margin="normal"
-                />
+                />}
                 <Box ml={4} mr={4}>
                     <Button variant="contained" color="primary" type="submit"
                             onClick={() => {  handelOnClick(); handleClickSnackBar()}}

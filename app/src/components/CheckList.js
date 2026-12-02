@@ -146,7 +146,7 @@ export default function CheckList(props) {
                                         inputProps={{'aria-labelledby': labelId}}
                                     />
                                 </ListItemIcon>
-                                <ListItemText id={labelId} primary={` ${playerName}`} secondary={playerAbility}/>
+                                <ListItemText id={labelId} primary={` ${playerName}`} secondary={props.randomMode ? null : playerAbility}/>
                                 <ListItemSecondaryAction>
                                     <TeamSelect record={value}
                                                 teamsQuantity={props.teamsQuantity}
@@ -175,6 +175,7 @@ export default function CheckList(props) {
 
 
                 <EditPanel open={modalOpen} setOpen={setModalOpen} handleEdit={handleEdit} forbiddenNames={unselectedNames()}
+                           randomMode={props.randomMode}
                            playerToEdit={playerToEdit} setPlayerToEdit={setPlayerToEdit} />
 
                 <CustomizedSnackbars type="info" message={t.playerDeleted} open={openSnack}
@@ -244,6 +245,7 @@ function EditPanel(props) {
             aria-describedby="alert-dialog-slide-description"
         >
             <GeneralPanel handleAdd={props.handleEdit} names={props.forbiddenNames} content={editPanelContent} player={props.playerToEdit}
+                          randomMode={props.randomMode}
                           setPlayer={props.setPlayerToEdit}/>
         </Dialog>
     )
