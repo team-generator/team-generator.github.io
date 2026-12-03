@@ -48,8 +48,7 @@ const useStyles = makeStyles(theme => ({
         '&:hover, &:focus': {backgroundColor: '#dcedc8'},
     },
     freeChip: {
-        backgroundColor: 'transparent',
-        borderColor: 'rgba(0, 0, 0, 0.3)',
+        borderColor: 'rgba(0, 0, 0, 0.42)',
     },
     pinIcon: {
         color: '#689f38',
