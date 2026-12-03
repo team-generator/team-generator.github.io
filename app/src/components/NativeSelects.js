@@ -1,55 +1,62 @@
 import React from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import Input from '@material-ui/core/Input';
-import OutlinedInput from '@material-ui/core/OutlinedInput';
-import FilledInput from '@material-ui/core/FilledInput';
-import InputLabel from '@material-ui/core/InputLabel';
-import FormHelperText from '@material-ui/core/FormHelperText';
-import FormControl from '@material-ui/core/FormControl';
-import Select from '@material-ui/core/Select';
-import NativeSelect from '@material-ui/core/NativeSelect';
+import {makeStyles} from '@material-ui/core/styles';
 import {t} from '../i18n';
 
+// Team picker shaped like the result chips: a quiet dashed pill when the
+// player can go anywhere, a lime pill (same as a pinned chip) when pinned.
+const arrow = color => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='${encodeURIComponent(color)}' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E")`;
+
 const useStyles = makeStyles(theme => ({
-    root: {
-        display: 'flex',
-        flexWrap: 'wrap',
+    select: {
+        appearance: 'none',
+        WebkitAppearance: 'none',
+        MozAppearance: 'none',
+        height: 32,
+        maxWidth: 132,
+        margin: theme.spacing(0, 0.5),
+        padding: '0 26px 0 12px',
+        borderRadius: 16,
+        font: 'inherit',
+        fontSize: 13,
+        cursor: 'pointer',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'right 4px center',
+        backgroundSize: 20,
+        textOverflow: 'ellipsis',
+        '&:focus': {outline: 'none', boxShadow: `0 0 0 2px ${theme.palette.secondary.main}`},
     },
-    formControl: {
-        margin: theme.spacing(1),
-        minWidth: 12,
+    free: {
+        color: theme.palette.text.secondary,
+        backgroundColor: 'transparent',
+        border: '1px dashed rgba(0, 0, 0, 0.3)',
+        backgroundImage: arrow('rgba(0,0,0,0.45)'),
     },
-    selectEmpty: {
-        marginTop: theme.spacing(2),
+    pinned: {
+        color: theme.palette.text.primary,
+        fontWeight: 500,
+        backgroundColor: '#f1f8e9',
+        border: '1px solid #689f38',
+        backgroundImage: arrow('#689f38'),
     },
-    hide:{
-        display:'none',
-    }
 }));
 
-    export default function TeamSelect(props) {
-        let playerRecord = props.record;
-
+export default function TeamSelect({record, teamsQuantity, handleTeamSelectionChange}) {
     const classes = useStyles();
+    if (!record.checked) return null;
 
-    let teamsNumber = new Array(props.teamsQuantity).fill(0).map((v,i)=>i+1);
-        let formControlClass = playerRecord.checked? classes.formControl:classes.hide;
-        let player = playerRecord.player;
-        let playerSelection = playerRecord.teamNumber;
+    const teams = new Array(teamsQuantity).fill(0).map((v, i) => i + 1);
+    const pinned = record.teamNumber > 0;
 
-        return (
-            <FormControl className={formControlClass}>
-                <NativeSelect
-                    value={playerSelection}
-                    onChange={props.handleTeamSelectionChange(player)}
-                    name="age"
-                    className={classes.selectEmpty}
-                    inputProps={{ 'aria-label': t.teamSelectAria }}
-                >
-                    <option value={0}>{t.noTeam}</option>
-                    {teamsNumber.map((v)=>  <option key={player.name+v} value={v}>{t.teamName(v)}</option>)}
-                </NativeSelect>
-            </FormControl>
-
+    return (
+        <select
+            className={`${classes.select} ${pinned ? classes.pinned : classes.free}`}
+            value={record.teamNumber}
+            onChange={handleTeamSelectionChange(record.player)}
+            onClick={e => e.stopPropagation()}
+            aria-label={t.teamSelectAria}
+        >
+            <option value={0}>{t.noTeam}</option>
+            {teams.map(v => <option key={v} value={v}>{t.teamName(v)}</option>)}
+        </select>
     );
 }

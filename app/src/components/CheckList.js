@@ -19,11 +19,16 @@ import TeamSelect from './NativeSelects';
 import AddPlayerRow from './AddPlayerRow';
 import EditPlayerDialog from './EditPlayerDialog';
 import PinIcon from './PinIcon';
+import ImportListDialog from './ImportListDialog';
+import PlaylistAddIcon from '@material-ui/icons/PlaylistAdd';
 import {t} from '../i18n';
 
 const useStyles = makeStyles(theme => ({
-    title: {
-        padding: theme.spacing(2, 2, 0),
+    titleRow: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: theme.spacing(1, 1, 0, 2),
     },
     selectAll: {
         display: 'flex',
@@ -63,6 +68,8 @@ export default function CheckList(props) {
 
     const [menu, setMenu] = React.useState(null); // {anchor, record}
     const [editing, setEditing] = React.useState(null); // record
+    const [listMenu, setListMenu] = React.useState(null); // anchor
+    const [importing, setImporting] = React.useState(false);
 
     const selected = checked.length;
     const total = players.length;
@@ -79,9 +86,23 @@ export default function CheckList(props) {
 
     return (
         <Card>
-            <Typography variant="h6" component="h2" className={classes.title}>
-                {t.selectPlayers}
-            </Typography>
+            <div className={classes.titleRow}>
+                <Typography variant="h6" component="h2">{t.selectPlayers}</Typography>
+                <IconButton aria-label={t.listOptions} aria-haspopup="true" onClick={e => setListMenu(e.currentTarget)}>
+                    <MoreVertIcon/>
+                </IconButton>
+            </div>
+            <Menu anchorEl={listMenu} open={!!listMenu} onClose={() => setListMenu(null)}>
+                <MenuItem onClick={() => { setListMenu(null); setImporting(true); }}>
+                    <PlaylistAddIcon fontSize="small" className={classes.menuIcon}/>{t.importMenu}
+                </MenuItem>
+            </Menu>
+            <ImportListDialog open={importing} existingNames={players.map(r => r.player.name)}
+                              onClose={() => setImporting(false)}
+                              onImport={(parsed, onlyThese) => {
+                                  props.handleImport(parsed, onlyThese);
+                                  setImporting(false);
+                              }}/>
 
             <AddPlayerRow names={players.map(r => r.player.name)} randomMode={randomMode} onAdd={props.handleAdd}/>
 

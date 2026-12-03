@@ -10,7 +10,8 @@ import TeamsList from "./components/TeamsList";
 import StickyFooter from "./components/Footer";
 import ModeToggle from "./components/ModeToggle";
 import GenerateBar, {GENERATE_BAR_HEIGHT, MAX_TEAMS, MIN_TEAMS} from "./components/GenerateBar";
-import generateTeams from './model/TeamGenerator';
+import generateTeams, {Team} from './model/TeamGenerator';
+import {DEFAULT_SKILL} from './components/SkillSelect';
 import {shuffle, withEqualAbility} from "./model/RandomMode";
 import {formatTeamsText} from "./model/ShareText";
 import {shareText} from "./share";
@@ -60,6 +61,38 @@ class MainPanel extends React.Component {
 
     handleAdd(player) {
         this.updatePlayersChecklist(this.state.playersCheckList.concat({player, checked: true, teamNumber: 0}));
+    }
+
+    // Players already on the list keep their record (and pin); a skill in the
+    // pasted list replaces theirs. With `onlyThese`, everyone else is unticked.
+    handleImport(parsed, onlyThese) {
+        const byKey = new Map(parsed.map(p => [p.name.toUpperCase(), p]));
+        const updated = this.state.playersCheckList.map(r => {
+            const match = byKey.get(r.player.name.toUpperCase());
+            if (!match) return onlyThese ? {...r, checked: false} : r;
+            byKey.delete(r.player.name.toUpperCase());
+            const player = match.ability === null ? r.player : {...r.player, ability: match.ability};
+            return {...r, player, checked: true};
+        });
+        const added = [...byKey.values()].map(p => ({
+            player: {name: p.name, ability: p.ability === null ? DEFAULT_SKILL : p.ability},
+            checked: true,
+            teamNumber: 0,
+        }));
+        this.updatePlayersChecklist(updated.concat(added));
+        this.props.useSnackbar(t.importDone(parsed.length), {variant: 'success'});
+    }
+
+    // Manual tweak after generating: move one player to another team.
+    movePlayer(player, from, to) {
+        const teams = this.state.teams.map((team, i) => {
+            if (i === from) return new Team(team.players.filter(p => p !== player));
+            if (i === to) return new Team(team.players.concat(player));
+            return team;
+        });
+        // Moved by hand, so the pin no longer describes where they are.
+        const teamsPinned = this.state.teamsPinned.filter(name => name !== player.name);
+        this.setState({teams, teamsPinned});
     }
 
     handleDelete(record) {
@@ -162,6 +195,7 @@ class MainPanel extends React.Component {
                     <CheckList players={players} checked={checked} teamsQuantity={this.state.teamsNumber}
                                randomMode={randomMode}
                                handleAdd={this.handleAdd.bind(this)}
+                               handleImport={this.handleImport.bind(this)}
                                handleEdit={this.handleEdit.bind(this)}
                                handleDelete={this.handleDelete.bind(this)}
                                handleToggle={this.handleToggle.bind(this)}
@@ -170,7 +204,7 @@ class MainPanel extends React.Component {
 
                     <TeamsList teams={this.state.teams} showAbility={!this.state.teamsRandom}
                                pinned={this.state.teamsPinned}
-                               onRegenerate={this.generateTeams.bind(this)}
+                               onMove={this.movePlayer.bind(this)}
                                onShare={this.shareTeams.bind(this)}/>
                 </Container>
 

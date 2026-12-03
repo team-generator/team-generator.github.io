@@ -24,6 +24,8 @@ const useStyles = makeStyles(theme => ({
     },
     button: {
         marginTop: 12,
+        minWidth: 48,
+        padding: theme.spacing(0.75, 1),
     },
 }));
 
@@ -55,9 +57,9 @@ export default function AddPlayerRow({names, randomMode, onAdd}) {
                        error={duplicate} helperText={duplicate ? t.nameExists : ''}
                        margin="dense"/>
             {!randomMode && <SkillSelect className={classes.skill} value={skill} onChange={setSkill}/>}
-            <Button className={classes.button} type="submit" variant="outlined" color="secondary"
-                    disabled={!trimmed || duplicate}>
-                <AddIcon fontSize="small"/>{t.add}
+            <Button className={classes.button} type="submit" variant="contained" color="primary"
+                    disabled={!trimmed || duplicate} aria-label={t.add} title={t.add}>
+                <AddIcon/>
             </Button>
         </form>
     );

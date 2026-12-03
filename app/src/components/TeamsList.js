@@ -1,57 +1,33 @@
 import React from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import List from '@material-ui/core/List';
-import ListSubheader from '@material-ui/core/ListSubheader';
-import Typography from "@material-ui/core/Typography";
-import Box from "@material-ui/core/Box";
-import {Card} from "@material-ui/core";
-import {t} from "../i18n";
-import Button from "@material-ui/core/Button";
-import ShareIcon from "@material-ui/icons/Share";
-import ShuffleIcon from "@material-ui/icons/Shuffle";
-import Chip from "@material-ui/core/Chip";
-import PinIcon from "./PinIcon";
+import {makeStyles} from '@material-ui/core/styles';
+import Card from '@material-ui/core/Card';
+import Typography from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button';
+import Chip from '@material-ui/core/Chip';
+import Menu from '@material-ui/core/Menu';
+import MenuItem from '@material-ui/core/MenuItem';
+import ShareIcon from '@material-ui/icons/Share';
+import PinIcon from './PinIcon';
+import {t} from '../i18n';
 
 const useStyles = makeStyles(theme => ({
-    root: {
-        width: '100%',
-   //     maxWidth: 360,
-   //     backgroundColor: theme.palette.background.paper,
-        position: 'relative',
+    title: {
+        paddingTop: theme.spacing(3),
     },
-    listSection: {
-        backgroundColor: 'inherit',
-        paddingTop: 2,
-
-    },
-    ul: {
-        backgroundColor: 'inherit',
-        padding: 0,
-    },
-    listHeader: {
-        backgroundColor:theme.palette.secondary.main,
-        color:theme.palette.secondary.contrastText,
-        textAlign: 'center',
-       // backgroundColor: theme.palette.background.paper,
-    },
-    teamsTitle:{
-        paddingTop: 15,
-
-    },
-    footer: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: `${theme.spacing(1)}px`,
-        marginTop: theme.spacing(2),
-    },
-    diff: {
-        width: '100%',
+    hint: {
         color: theme.palette.text.secondary,
-        '& strong': {color: theme.palette.secondary.main, fontWeight: 500},
+        marginBottom: theme.spacing(1),
     },
-    action: {
-        flex: '1 1 180px',
+    team: {
+        marginTop: theme.spacing(1),
+    },
+    header: {
+        backgroundColor: theme.palette.secondary.main,
+        color: theme.palette.secondary.contrastText,
+        textAlign: 'center',
+        padding: theme.spacing(1.5, 2),
+        fontSize: 14,
+        fontWeight: 500,
     },
     chips: {
         display: 'flex',
@@ -69,76 +45,79 @@ const useStyles = makeStyles(theme => ({
     pinnedChip: {
         backgroundColor: '#f1f8e9',
         boxShadow: 'inset 0 0 0 1px #689f38',
+        '&:hover, &:focus': {backgroundColor: '#dcedc8'},
     },
     pinIcon: {
         color: '#689f38',
         fontSize: 18,
     },
+    share: {
+        marginTop: theme.spacing(2),
+    },
     shareIcon: {
         marginRight: theme.spacing(1),
         fontSize: 20,
     },
-
 }));
 
-export default function TeamsList(props) {
+export default function TeamsList({teams, showAbility, pinned = [], onMove, onShare}) {
     const classes = useStyles();
+    const [moving, setMoving] = React.useState(null); // {anchor, player, from}
 
-    let teamsTitle = props.teams && props.teams.length? t.teams: '';
+    if (!teams || !teams.length) return <div id="teams"/>;
+    const canMove = !!onMove && teams.length > 1;
+
     return (
         <div>
-        <Typography variant="h6"  gutterBottom className={classes.teamsTitle}  id="teams">
-            {teamsTitle}
-        </Typography >
-        <List className={classes.root} subheader={<li />}>
-            {props.teams.map((aTeam,sectionId) => (
-                <li key={`section-${sectionId}`} className={classes.listSection}>
-                    <Card>
+            <Typography variant="h6" component="h2" className={classes.title} id="teams">
+                {t.teams}
+            </Typography>
+            {canMove && <Typography variant="body2" className={classes.hint}>{t.moveHint}</Typography>}
 
-                    <ul className={classes.ul}>
-                        <ListSubheader  className={classes.listHeader}>{props.showAbility === false ? t.teamName(sectionId+1) : t.teamHeader(sectionId+1, aTeam.ability())}</ListSubheader>
-                    </ul>
+            {teams.map((team, index) => (
+                <Card key={index} className={classes.team} component="section" aria-label={t.teamName(index + 1)}>
+                    <div className={classes.header}>
+                        {showAbility === false ? t.teamName(index + 1) : t.teamHeader(index + 1, team.ability())}
+                    </div>
                     <ul className={classes.chips}>
-                        {aTeam.players.map(item => {
-                            const pinned = (props.pinned || []).indexOf(item.name) !== -1;
+                        {team.players.map(player => {
+                            const isPinned = pinned.indexOf(player.name) !== -1;
                             return (
-                                <li key={`${sectionId}-${item.name}`}>
+                                <li key={player.name}>
                                     <Chip
-                                        className={pinned ? classes.pinnedChip : undefined}
-                                        icon={pinned ? <PinIcon className={classes.pinIcon} titleAccess={t.pinnedTo(sectionId + 1)}/> : undefined}
-                                        label={<>{item.name}{props.showAbility !== false && <span className={classes.skill}>{item.ability}</span>}</>}
+                                        className={isPinned ? classes.pinnedChip : undefined}
+                                        icon={isPinned ? <PinIcon className={classes.pinIcon}/> : undefined}
+                                        label={<>{player.name}{showAbility !== false &&
+                                            <span className={classes.skill}>{player.ability}</span>}</>}
+                                        clickable={canMove}
+                                        aria-haspopup={canMove ? 'true' : undefined}
+                                        aria-label={canMove ? t.movePlayer(player.name) : undefined}
+                                        onClick={canMove
+                                            ? e => setMoving({anchor: e.currentTarget, player, from: index})
+                                            : undefined}
                                     />
                                 </li>
                             );
                         })}
                     </ul>
-                    </Card>
-                </li>
+                </Card>
             ))}
-        </List>
-        {props.teams && props.teams.length > 0 && (
-            <div className={classes.footer}>
-                {props.showAbility !== false && (
-                    <Typography variant="body2" className={classes.diff}>
-                        {t.teamsDiff} <strong>{t.points(difference(props.teams))}</strong>
-                    </Typography>
-                )}
-                <Button className={classes.action} variant="outlined" color="secondary" onClick={props.onRegenerate}>
-                    <ShuffleIcon className={classes.shareIcon}/>
-                    {t.regenerate}
-                </Button>
-                <Button className={classes.action} variant="outlined" color="secondary" onClick={props.onShare}>
-                    <ShareIcon className={classes.shareIcon}/>
-                    {t.shareTeams}
-                </Button>
-            </div>
-        )}
+
+            <Menu anchorEl={moving && moving.anchor} open={!!moving} onClose={() => setMoving(null)}>
+                {moving && teams.map((team, to) => to === moving.from ? null : (
+                    <MenuItem key={to} onClick={() => {
+                        onMove(moving.player, moving.from, to);
+                        setMoving(null);
+                    }}>
+                        {t.moveTo(to + 1)}
+                    </MenuItem>
+                ))}
+            </Menu>
+
+            <Button className={classes.share} variant="outlined" color="secondary" onClick={onShare}>
+                <ShareIcon className={classes.shareIcon}/>
+                {t.shareTeams}
+            </Button>
         </div>
     );
-}
-
-// Gap between the strongest and the weakest team.
-function difference(teams) {
-    const totals = teams.map(team => team.ability());
-    return Math.round((Math.max(...totals) - Math.min(...totals)) * 10) / 10;
 }
