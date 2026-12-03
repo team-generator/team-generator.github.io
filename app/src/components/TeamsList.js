@@ -47,6 +47,10 @@ const useStyles = makeStyles(theme => ({
         boxShadow: 'inset 0 0 0 1px #689f38',
         '&:hover, &:focus': {backgroundColor: '#dcedc8'},
     },
+    freeChip: {
+        backgroundColor: 'transparent',
+        borderColor: 'rgba(0, 0, 0, 0.3)',
+    },
     pinIcon: {
         color: '#689f38',
         fontSize: 18,
@@ -85,7 +89,8 @@ export default function TeamsList({teams, showAbility, pinned = [], onMove, onSh
                             return (
                                 <li key={player.name}>
                                     <Chip
-                                        className={isPinned ? classes.pinnedChip : undefined}
+                                        className={isPinned ? classes.pinnedChip : classes.freeChip}
+                                        variant={isPinned ? 'default' : 'outlined'}
                                         icon={isPinned ? <PinIcon className={classes.pinIcon}/> : undefined}
                                         label={<>{player.name}{showAbility !== false &&
                                             <span className={classes.skill}>{player.ability}</span>}</>}
